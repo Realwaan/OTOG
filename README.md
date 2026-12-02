@@ -14,27 +14,8 @@ Developed in compliance with **CSIT227 — Object-Oriented Programming**.
 ### Running in IntelliJ IDEA
 1. Open the `OTOG` folder in IntelliJ IDEA.
 2. Ensure the project SDK is set to **JDK 19+** and the JARs in `lib/` are loaded.
-3. Run `src/UserLogin.java` (`UserLogin.main`).
-
-### Running from the Command Line
-*(On Windows, replace `:` with `;` inside `-cp`.)*
-
-```bash
-# 1. Compile all source and test files
-mkdir -p out/production/OTOG
-find src test -name '*.java' > sources.txt
-javac -encoding UTF-8 -cp "lib/*" -d out/production/OTOG @sources.txt && rm -f sources.txt
-cp config/otog.properties out/production/OTOG/otog.properties
-
-# 2. Run the automated JUnit 5 test suite
-java --enable-native-access=ALL-UNNAMED \
-  -jar lib/junit-platform-console-standalone-1.10.2.jar execute \
-  -cp "out/production/OTOG:lib/sqlite-jdbc-3.47.0.0.jar:lib/forms_rt.jar" \
-  --scan-classpath
-
-# 3. Launch the application
-java --enable-native-access=ALL-UNNAMED -cp "out/production/OTOG:lib/*" UserLogin
-```
+3. Select **OTOG E-Wallet** in the run configuration dropdown and click **Run** to build the project and open the login window.
+4. Select and run **OTOG All Tests** to run the JUnit 5 suite.
 
 ### Default Demo Accounts
 On first launch, the database (`data/otog.db`) automatically seeds four deterministic demo accounts and three linked bank accounts (**BDO**, **BPI**, and **Metrobank**) per seeded user, configured in [`config/otog.properties`](config/otog.properties):
@@ -239,18 +220,10 @@ Managed automatically on startup by `DatabaseManager` with foreign keys enabled 
 | `admin_actions` | Traceable log of administrative actions with reasons and secret-redacted details |
 | `notifications` | Post-commit user alerts with read status and unique deduplication keys |
 
-### Runtime Configuration (`config/otog.properties`) & Demo CLI
+### Runtime Configuration (`config/otog.properties`) & Demo Maintenance
 All key settings — database path, transfer limits (`PHP 1.00` – `PHP 50,000.00`), default fees, OTP expiry/cooldown, lockout thresholds, session timeout (15 min), payment channels, demo accounts, window dimensions, and UI colors — are stored in [`config/otog.properties`](config/otog.properties) and loaded by `OtogConfig`. Any value can be overridden at launch using `-Dotog.<key>=<value>`.
 
-```bash
-# Verify deterministic demo data & print summary
-java --enable-native-access=ALL-UNNAMED -cp "out/production/OTOG:lib/*" UserLogin --seed-demo
-
-# Reset data/otog.db to a fresh deterministic demo baseline
-java --enable-native-access=ALL-UNNAMED -cp "out/production/OTOG:lib/*" UserLogin --reset-demo
-```
-
-See [CAP-14 Feature Freeze & Demo Guide](docs/CAP-14-FEATURE-FREEZE.md) for the frozen scope matrix, deferred modules, and deterministic demo credentials.
+See the demo guide for IntelliJ startup verification, demo seeding, and database reset. [CAP-14 Feature Freeze & Demo Guide](docs/CAP-14-FEATURE-FREEZE.md#build-verification--demo-reset-in-intellij-idea)
 
 ---
 

@@ -17,7 +17,7 @@ All financial integrations (banks, OTP SMS delivery, biller settlements, and mer
 
 | Ticket | Module / Capability | Status at CAP-14 | Presentation Disposition |
 | :--- | :--- | :--- | :--- |
-| CAP-01 | Baseline reproducibility (`build.bat`, `run.bat`, `test.bat`, `--verify`) | Integrated & Verified | **Included** |
+| CAP-01 | Baseline reproducibility (IntelliJ build, GUI launch, JUnit suite, `--verify`) | Integrated & Verified | **Included** |
 | CAP-02 | SQLite wallet domain, `BigDecimal` money rules, ACID rollback, concurrency locks | Integrated & Verified | **Included** |
 | CAP-03 | Registration, salted SHA-256 auth, login lockout, `SessionManager` | Integrated & Verified | **Included** |
 | CAP-04 | Simulated SMS 2FA OTP, Transaction PIN, inactivity timeout | Integrated & Verified | **Included** |
@@ -70,16 +70,19 @@ All demo seeds are externalized in `config/otog.properties` and provisioned idem
 
 ---
 
-## Reproducible Build, Verification & Demo Reset Commands
+## Build, Verification & Demo Reset in IntelliJ IDEA
 
-```cmd
-build.bat             # Cleanly compile all sources, tests, .form files, and config
-test.bat              # Execute the full JUnit 5 verification & integration suite
-run.bat --verify      # Headless startup smoke check for UserLogin and schema init
-run.bat --seed-demo   # Verify deterministic demo data and print account/biller/bank summary
-run.bat --reset-demo  # Recreate data/otog.db cleanly with fresh deterministic demo data
-run.bat               # Launch the OTOG E-Wallet desktop application
-```
+- Choose **Build → Build Project** to compile the project.
+- Run **OTOG E-Wallet** to launch the desktop application.
+- Run **OTOG All Tests** to execute the JUnit 5 suite.
+
+For demo maintenance, duplicate **OTOG E-Wallet** in **Run → Edit Configurations** and enter one of these values in **Program arguments**.
+
+| Argument | Purpose |
+| :--- | :--- |
+| `--verify` | Run a headless startup check and initialize the database schema. |
+| `--seed-demo` | Seed demo data and print the account, biller, and bank summary. |
+| `--reset-demo` | Replace the local database (`data/otog.db` by default) with a fresh demo baseline. |
 
 ---
 
