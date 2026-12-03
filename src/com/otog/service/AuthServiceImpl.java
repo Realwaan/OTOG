@@ -198,6 +198,11 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    public String beginTwoFactorLogin(String userId) {
+        return otpService.beginLogin(userId);
+    }
+
+    @Override
     public boolean verifyTwoFactorOtp(String userId, String otpCode) {
         if (userId == null || userId.trim().isEmpty()) {
             return false;

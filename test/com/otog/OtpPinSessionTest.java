@@ -112,6 +112,18 @@ public class OtpPinSessionTest {
     }
 
     @Test
+    void restartingLoginReusesActiveCodeWithoutResettingAttemptsOrResendCooldown() {
+        String id = alice.getUserId();
+        String code = authService.beginTwoFactorLogin(id);
+        assertFalse(authService.verifyTwoFactorOtp(id, "invalid"));
+        assertEquals(code, authService.beginTwoFactorLogin(id));
+        assertEquals(1, otpService.getRecord(id).getFailedAttempts());
+        assertThrows(IllegalStateException.class, () -> authService.issueTwoFactorOtp(id));
+        assertTrue(authService.verifyTwoFactorOtp(id, code));
+        assertThrows(IllegalStateException.class, () -> authService.beginTwoFactorLogin(id));
+    }
+
+    @Test
     void testOtpSimulatedLabelAccountBindingOneTimeUseAndExpiry() {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream captured = new ByteArrayOutputStream();

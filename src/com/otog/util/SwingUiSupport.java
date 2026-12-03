@@ -47,6 +47,15 @@ public final class SwingUiSupport {
     private SwingUiSupport() {
     }
 
+    public static boolean confirmExportTarget(Component parent, java.nio.file.Path target) {
+        if (java.nio.file.Files.notExists(target)) {
+            return true;
+        }
+        return JOptionPane.showConfirmDialog(parent,
+                "Replace the existing file?\n" + target.toAbsolutePath(),
+                "Replace File", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION;
+    }
+
     public static DialogMessageCallback defaultMessageCallback() {
         return (parent, title, msg, type) -> JOptionPane.showMessageDialog(parent, msg, title, type);
     }

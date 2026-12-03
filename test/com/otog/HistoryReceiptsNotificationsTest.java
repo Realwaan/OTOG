@@ -245,6 +245,13 @@ public class HistoryReceiptsNotificationsTest {
         assertEquals("Electricity share", draft.getDescription());
         assertEquals(TransactionStatus.COMPLETED, sendTxn.getStatus(), "Original transaction must remain COMPLETED");
 
+        SendMoneyTransaction reply = assertInstanceOf(SendMoneyTransaction.class,
+                walletService.createRepeatTransactionDraft(bobWallet.getWalletId(), "REQ-RCPT-SEND", null));
+        assertEquals(bobWallet.getWalletId(), reply.getSourceWalletId());
+        assertEquals(aliceWallet.getWalletId(), reply.getTargetWalletId());
+        assertEquals(aliceWallet.getWalletId(), reply.getRecipientNumber());
+        assertEquals(sendTxn.getAmount(), reply.getAmount());
+
         // Reusing original reference in repeat draft is rejected
         assertThrows(IllegalArgumentException.class,
                 () -> ReceiptBuilder.createRepeatDraft(sendTxn, "REQ-RCPT-SEND"));

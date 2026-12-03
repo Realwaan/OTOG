@@ -17,6 +17,10 @@ public interface AuthService {
 
     String issueTwoFactorOtp(String userId);
 
+    default String beginTwoFactorLogin(String userId) {
+        return issueTwoFactorOtp(userId);
+    }
+
     boolean verifyTwoFactorOtp(String userId, String otpCode);
 
     boolean verifyPin(String userId, String rawPin);

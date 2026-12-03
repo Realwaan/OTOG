@@ -43,6 +43,14 @@ public class OtpService {
      * @throws IllegalStateException if invoked within the resend cooldown window
      */
     public String generateOtp(String userId) {
+        return issue(userId, false);
+    }
+
+    public String beginLogin(String userId) {
+        return issue(userId, true);
+    }
+
+    private String issue(String userId, boolean resumeLogin) {
         if (userId == null || userId.trim().isEmpty()) {
             throw new IllegalArgumentException("userId must not be null or empty");
         }
@@ -55,10 +63,14 @@ public class OtpService {
         final int expiryMinutes = config.getOtpExpiryMinutes();
         final int otpLen = config.getOtpLength();
 
-        store.compute(boundUserId, (key, existing) -> {
+        OtpRecord active = store.compute(boundUserId, (key, existing) -> {
             if (existing != null) {
                 long secondsSinceIssue = Duration.between(existing.getCreatedAt(), now).getSeconds();
                 if (secondsSinceIssue < cooldownSeconds) {
+                    if (resumeLogin && !existing.isUsed() && existing.getFailedAttempts() < config.getOtpMaxAttempts()
+                            && secondsSinceIssue < Duration.ofMinutes(expiryMinutes).toSeconds()) {
+                        return existing;
+                    }
                     long waitSeconds = cooldownSeconds - Math.max(0L, secondsSinceIssue);
                     throw new IllegalStateException(
                             "Resend cooldown active. Please wait " + waitSeconds + " seconds.");
@@ -69,6 +81,9 @@ public class OtpService {
             return new OtpRecord(code, boundUserId, now, false, 0);
         });
 
+        if (issuedCode.get() == null) {
+            return active.getCode();
+        }
         String code = issuedCode.get();
         System.out.println("[SIMULATED SMS] OTP for " + boundUserId + ": " + code
                 + " (expires in " + expiryMinutes + " minutes)");
