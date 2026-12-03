@@ -3,7 +3,6 @@ package com.otog.service;
 import com.otog.exception.WalletException;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -23,23 +22,18 @@ public class TransactionReceiptDocument extends ExportableDocument {
         if (data == null) {
             throw new WalletException("Cannot export receipt: receipt data is required.");
         }
-        if (targetFile == null) {
-            throw new WalletException("Cannot export receipt: target file path is required.");
-        }
+        Path normalized = requireWritableFile(targetFile, "Receipt");
         try {
-            ensureParentDirectory(targetFile);
-            try (BufferedWriter writer = Files.newBufferedWriter(targetFile, StandardCharsets.UTF_8)) {
-                format.writeReceipt(data, writer);
-            }
-            return targetFile;
+            writeAtomically(normalized, writer -> format.writeReceipt(data, writer));
+            return normalized;
         } catch (IOException ex) {
             throw new WalletException("Failed to write receipt file: " + ex.getMessage(), ex);
         }
     }
 
     public String importFrom(Path sourceFile) {
-        requireExistingFile(sourceFile, "Receipt");
-        try (BufferedReader reader = Files.newBufferedReader(sourceFile, StandardCharsets.UTF_8)) {
+        Path normalized = requireExistingFile(sourceFile, "Receipt");
+        try (BufferedReader reader = Files.newBufferedReader(normalized, StandardCharsets.UTF_8)) {
             return format.readReceipt(reader);
         } catch (IOException ex) {
             throw new WalletException("Failed to read receipt file: " + ex.getMessage(), ex);

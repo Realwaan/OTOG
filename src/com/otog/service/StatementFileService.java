@@ -34,7 +34,7 @@ public class StatementFileService {
 
     public static final String STATEMENT_HEADER = PipeTextDocumentFormat.STATEMENT_HEADER;
     public static final String RECEIPT_HEADER = PipeTextDocumentFormat.RECEIPT_HEADER;
-    private static final Pattern RAW_MOBILE_PATTERN = Pattern.compile("\\b09\\d{9}\\b");
+    private static final Pattern RAW_MOBILE_PATTERN = Pattern.compile("(?<![A-Za-z0-9])(?:\\+?63|0)9\\d{9}(?!\\d)");
     private static final Pattern RAW_ID_PATTERN = Pattern.compile("\\b(?:WLT|USR)-[A-Za-z0-9-]+\\b");
     private static final Pattern SHA256_HEX_PATTERN = Pattern.compile("^[0-9a-f]{64}$");
 
@@ -281,7 +281,7 @@ public class StatementFileService {
                     : exportedAt;
             String direction = resolveDirectionForWallet(wallet.getWalletId(), txn);
             String providerRef = txn.getProviderReference() != null && !txn.getProviderReference().trim().isEmpty()
-                    ? txn.getProviderReference().trim()
+                    ? maskSensitiveText(txn.getProviderReference().trim())
                     : "-";
             String desc = maskSensitiveText(txn.getDescription());
             entries.add(new StatementEntry(

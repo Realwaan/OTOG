@@ -32,7 +32,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -920,6 +923,126 @@ public class SwingFormsAndFileHandlingTest {
         assertTrue(activeDashboard.getLoadStatementButton().isEnabled(),
                 "Load Statement button must be re-enabled after failed import");
         assertTrue(activeDashboard.getActivityFeedbackLabel().getText().contains("Statement load failed"));
+    }
+
+    @Test
+    void testPathSafetyRejectsDirectoriesTraversalSymlinksAndSanitizesFilenames(@TempDir Path tempDir) throws Exception {
+        User owner = authService.registerUser("Path Safety", "09175551122", "pathsafe@otog.ph", "SecretPass123");
+        Wallet wallet = walletService.getWalletByUserId(owner.getUserId());
+        walletService.cashIn("REQ-PATH-01", wallet.getWalletId(), null, new BigDecimal("400.00"), "Path check");
+        Wallet updated = walletService.getWalletByUserId(owner.getUserId());
+        List<Transaction> txns = walletService.getRecentTransactions(wallet.getWalletId(), 10);
+
+        StatementFileService fileService = new StatementFileService();
+        Path validStmt = tempDir.resolve("valid-stmt.txt");
+        fileService.exportWalletStatement(owner, updated, txns, validStmt);
+        Path validReceipt = tempDir.resolve("valid-rcpt.txt");
+        fileService.exportReceipt(txns.get(0), validReceipt);
+
+        // 1. Directory targets rejected on export and import
+        assertThrows(OtogException.class,
+                () -> fileService.exportWalletStatement(owner, updated, txns, tempDir));
+        assertThrows(OtogException.class,
+                () -> fileService.exportReceipt(txns.get(0), tempDir));
+        assertThrows(OtogException.class,
+                () -> fileService.importWalletStatement(tempDir));
+        assertThrows(OtogException.class,
+                () -> fileService.importReceipt(tempDir));
+
+        // 2. Parent traversal segments ('..') rejected on export and import
+        Path traversalPath = tempDir.resolve("sub").resolve("..").resolve("escape.txt");
+        assertThrows(OtogException.class,
+                () -> fileService.exportWalletStatement(owner, updated, txns, traversalPath));
+        assertThrows(OtogException.class,
+                () -> fileService.exportReceipt(txns.get(0), traversalPath));
+        assertThrows(OtogException.class,
+                () -> fileService.importWalletStatement(traversalPath));
+        assertThrows(OtogException.class,
+                () -> fileService.importReceipt(traversalPath));
+
+        // 3. Symbolic link rejection when OS permits symlink creation
+        Path linkStmt = tempDir.resolve("link-stmt.txt");
+        try {
+            Files.createSymbolicLink(linkStmt, validStmt);
+            assertThrows(OtogException.class, () -> fileService.importWalletStatement(linkStmt));
+            assertThrows(OtogException.class,
+                    () -> fileService.exportWalletStatement(owner, updated, txns, linkStmt));
+        } catch (IOException | UnsupportedOperationException | SecurityException skipped) {
+            // Windows without Developer Mode / elevated privilege denies symlink creation
+            assertNotNull(skipped.getMessage());
+        }
+
+        // 4. Filename sanitization and null-filename guard in OverviewPanel
+        String sanitized = OverviewPanel.sanitizeFileNameSegment("../../evil/ref\\01:bad*name");
+        assertFalse(sanitized.contains("/"));
+        assertFalse(sanitized.contains("\\"));
+        assertFalse(sanitized.contains(".."));
+        assertFalse(sanitized.contains(":"));
+        assertEquals("REF-2026-001", OverviewPanel.sanitizeFileNameSegment("REF-2026-001"));
+        assertEquals("receipt", OverviewPanel.sanitizeFileNameSegment(null));
+        assertEquals("receipt", OverviewPanel.sanitizeFileNameSegment("   "));
+
+        FileNameExtensionFilter txtFilter = new FileNameExtensionFilter("OTOG (*.txt)", "txt");
+        FileNameExtensionFilter csvFilter = new FileNameExtensionFilter("CSV (*.csv)", "csv");
+        Path rootPath = tempDir.getRoot();
+        if (rootPath != null) {
+            assertEquals(rootPath, OverviewPanel.resolveSelectedPathWithExtension(rootPath, txtFilter, txtFilter, csvFilter),
+                    "Root path with null getFileName() must not become null.txt");
+        }
+        assertEquals(tempDir.resolve("my-stmt.csv"),
+                OverviewPanel.resolveSelectedPathWithExtension(tempDir.resolve("my-stmt"), csvFilter, txtFilter, csvFilter));
+        assertEquals(tempDir.resolve("my-stmt.txt"),
+                OverviewPanel.resolveSelectedPathWithExtension(tempDir.resolve("my-stmt"), txtFilter, txtFilter, csvFilter));
+    }
+
+    @Test
+    void testDuplicateKeysOversizedFilesAndInternationalMobileMasking(@TempDir Path tempDir) throws Exception {
+        User owner = authService.registerUser("Intl Mask", "09176667788", "intl@otog.ph", "SecretPass123");
+        Wallet wallet = walletService.getWalletByUserId(owner.getUserId());
+        Transaction cashTxn = walletService.cashIn(
+                "REQ-INTL-01",
+                wallet.getWalletId(),
+                null,
+                new BigDecimal("500.00"),
+                "Contact +639171234567 or 639187654321 for " + wallet.getWalletId());
+        cashTxn.setProviderReference("BNK-09179998888");
+        Wallet updated = walletService.getWalletByUserId(owner.getUserId());
+
+        StatementFileService fileService = new StatementFileService();
+        for (String ext : List.of("txt", "csv")) {
+            Path stmtPath = tempDir.resolve("intl-stmt." + ext);
+            fileService.exportWalletStatement(owner, updated, List.of(cashTxn), stmtPath);
+            String raw = Files.readString(stmtPath, StandardCharsets.UTF_8);
+            assertFalse(raw.contains("+639171234567"), "+63 mobile must be masked in ." + ext);
+            assertFalse(raw.contains("639187654321"), "63 mobile must be masked in ." + ext);
+            assertFalse(raw.contains("09179998888"), "Embedded mobile in providerRef must be masked in ." + ext);
+            assertNotNull(fileService.importWalletStatement(stmtPath));
+        }
+
+        // Duplicate metadata key rejected in both .txt and .csv
+        Path validTxt = tempDir.resolve("dup-src.txt");
+        fileService.exportWalletStatement(owner, updated, List.of(cashTxn), validTxt);
+        String dupTxtContent = Files.readString(validTxt, StandardCharsets.UTF_8)
+                .replace("BALANCE=500.00", "BALANCE=500.00\nBALANCE=500.00");
+        Path dupTxt = tempDir.resolve("dup.txt");
+        Files.writeString(dupTxt, dupTxtContent, StandardCharsets.UTF_8);
+        assertThrows(OtogException.class, () -> fileService.importWalletStatement(dupTxt));
+
+        Path validCsv = tempDir.resolve("dup-src.csv");
+        fileService.exportWalletStatement(owner, updated, List.of(cashTxn), validCsv);
+        String dupCsvContent = Files.readString(validCsv, StandardCharsets.UTF_8)
+                .replace("BALANCE,500.00", "BALANCE,500.00\nBALANCE,500.00");
+        Path dupCsv = tempDir.resolve("dup.csv");
+        Files.writeString(dupCsv, dupCsvContent, StandardCharsets.UTF_8);
+        assertThrows(OtogException.class, () -> fileService.importWalletStatement(dupCsv));
+
+        // Files exceeding MAX_IMPORT_FILE_BYTES (10 MiB) rejected without reading into memory
+        Path oversized = tempDir.resolve("oversized.txt");
+        try (RandomAccessFile raf = new RandomAccessFile(oversized.toFile(), "rw")) {
+            raf.setLength(10L * 1024L * 1024L + 1L);
+        }
+        assertThrows(OtogException.class, () -> fileService.importWalletStatement(oversized));
+        assertThrows(OtogException.class, () -> fileService.importReceipt(oversized));
     }
 
     private static void layoutRecursively(Component comp) {

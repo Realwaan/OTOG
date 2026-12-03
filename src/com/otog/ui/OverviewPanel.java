@@ -934,7 +934,8 @@ public class OverviewPanel extends JPanel {
         chooser.setFileFilter(txtFilter);
         chooser.setSelectedFile(new File(OtogConfig.getInstance().getStatementDefaultFileName()));
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            Path selectedPath = resolveSelectedPathWithExtension(chooser, txtFilter, csvFilter);
+            Path selectedPath = resolveSelectedPathWithExtension(
+                    chooser.getSelectedFile().toPath(), chooser.getFileFilter(), txtFilter, csvFilter);
             exportStatementAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
                 if (err != null) {
                     Throwable cause = SwingUiSupport.unwrapCause(err);
@@ -994,9 +995,11 @@ public class OverviewPanel extends JPanel {
         chooser.addChoosableFileFilter(csvFilter);
         chooser.setFileFilter(txtFilter);
         chooser.setSelectedFile(new File(
-                OtogConfig.getInstance().getReceiptFilePrefix() + selected.getReferenceNumber() + ".txt"));
+                OtogConfig.getInstance().getReceiptFilePrefix()
+                        + sanitizeFileNameSegment(selected.getReferenceNumber()) + ".txt"));
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            Path selectedPath = resolveSelectedPathWithExtension(chooser, txtFilter, csvFilter);
+            Path selectedPath = resolveSelectedPathWithExtension(
+                    chooser.getSelectedFile().toPath(), chooser.getFileFilter(), txtFilter, csvFilter);
             exportSelectedReceiptAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
                 if (err != null) {
                     Throwable cause = SwingUiSupport.unwrapCause(err);
@@ -1008,18 +1011,36 @@ public class OverviewPanel extends JPanel {
         }
     }
 
-    private static Path resolveSelectedPathWithExtension(JFileChooser chooser,
-                                                        FileNameExtensionFilter txtFilter,
-                                                        FileNameExtensionFilter csvFilter) {
-        Path selectedPath = chooser.getSelectedFile().toPath();
-        String fileName = selectedPath.getFileName() != null
-                ? selectedPath.getFileName().toString().toLowerCase(Locale.ROOT)
-                : "";
-        if (chooser.getFileFilter() == csvFilter && !fileName.endsWith(".csv")) {
-            return selectedPath.resolveSibling(selectedPath.getFileName() + ".csv");
+    public static String sanitizeFileNameSegment(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return "receipt";
         }
-        if (chooser.getFileFilter() == txtFilter && !fileName.endsWith(".txt") && !fileName.endsWith(".csv")) {
-            return selectedPath.resolveSibling(selectedPath.getFileName() + ".txt");
+        String sanitized = raw.trim().replaceAll("[^A-Za-z0-9._-]", "_");
+        while (sanitized.contains("..")) {
+            sanitized = sanitized.replace("..", "_");
+        }
+        sanitized = sanitized.replaceAll("^[._]+|[._]+$", "");
+        return sanitized.isEmpty() ? "receipt" : sanitized;
+    }
+
+    public static Path resolveSelectedPathWithExtension(Path selectedPath,
+                                                        javax.swing.filechooser.FileFilter activeFilter,
+                                                        javax.swing.filechooser.FileFilter txtFilter,
+                                                        javax.swing.filechooser.FileFilter csvFilter) {
+        if (selectedPath == null) {
+            return null;
+        }
+        Path fileNamePath = selectedPath.getFileName();
+        if (fileNamePath == null) {
+            return selectedPath;
+        }
+        String rawName = fileNamePath.toString();
+        String lowerName = rawName.toLowerCase(Locale.ROOT);
+        if (activeFilter == csvFilter && !lowerName.endsWith(".csv")) {
+            return selectedPath.resolveSibling(rawName + ".csv");
+        }
+        if (activeFilter == txtFilter && !lowerName.endsWith(".txt") && !lowerName.endsWith(".csv")) {
+            return selectedPath.resolveSibling(rawName + ".txt");
         }
         return selectedPath;
     }
