@@ -1110,6 +1110,7 @@ public class Main extends JFrame {
     public boolean isLastLoadExecutedOffEdt() { return lastLoadExecutedOffEdt; }
     public boolean isLastPaymentExecutedOffEdt() { return lastPaymentExecutedOffEdt; }
     public boolean isLastAdminLoadExecutedOffEdt() { return lastAdminLoadExecutedOffEdt; }
+    public boolean isLastFileIoExecutedOffEdt() { return overviewPanel != null && overviewPanel.isLastFileIoExecutedOffEdt(); }
     public JButton getCashInQuickNavButton() { return overviewPanel != null ? overviewPanel.getNavCashInButton() : null; }
     public JButton getCashOutQuickNavButton() { return overviewPanel != null ? overviewPanel.getNavCashOutButton() : null; }
     public JButton getSendMoneyQuickNavButton() { return overviewPanel != null ? overviewPanel.getNavSendMoneyButton() : null; }

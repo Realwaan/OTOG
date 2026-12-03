@@ -108,6 +108,7 @@ public class OverviewPanel extends JPanel {
     private List<Transaction> loadedTransactions = Collections.emptyList();
     private volatile TransactionFilter activeHistoryFilter = TransactionFilter.empty();
     private volatile CompletableFuture<Void> lastFilterRefreshFuture = CompletableFuture.completedFuture(null);
+    private volatile boolean lastFileIoExecutedOffEdt;
     private boolean investmentsEnabled;
     private boolean loansEnabled;
 
@@ -933,12 +934,15 @@ public class OverviewPanel extends JPanel {
         chooser.setFileFilter(txtFilter);
         chooser.setSelectedFile(new File(OtogConfig.getInstance().getStatementDefaultFileName()));
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            Path selectedPath = chooser.getSelectedFile().toPath();
-            if (chooser.getFileFilter() == csvFilter
-                    && !selectedPath.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".csv")) {
-                selectedPath = selectedPath.resolveSibling(selectedPath.getFileName() + ".csv");
-            }
-            exportStatementAsync(selectedPath);
+            Path selectedPath = resolveSelectedPathWithExtension(chooser, txtFilter, csvFilter);
+            exportStatementAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
+                if (err != null) {
+                    Throwable cause = SwingUiSupport.unwrapCause(err);
+                    showMessage("Statement Export Failed",
+                            SwingUiSupport.extractErrorMessage(cause),
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }));
         }
     }
 
@@ -948,21 +952,26 @@ public class OverviewPanel extends JPanel {
         }
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Load Saved OTOG Wallet Statement");
-        chooser.addChoosableFileFilter(new FileNameExtensionFilter("OTOG Statement Files (*.txt, *.csv)", "txt", "csv"));
+        FileNameExtensionFilter stmtFilter = new FileNameExtensionFilter("OTOG Statement Files (*.txt, *.csv)", "txt", "csv");
+        chooser.addChoosableFileFilter(stmtFilter);
+        chooser.setFileFilter(stmtFilter);
         if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            importStatementAsync(chooser.getSelectedFile().toPath()).thenAccept(stmt -> {
-                if (stmt != null) {
-                    SwingUiSupport.runOnEdt(() -> {
-                        JTextArea area = new JTextArea(stmt.toDisplaySummary(), 18, 68);
-                        area.setEditable(false);
-                        area.setFont(UiTheme.font(UiTheme.FontRole.MONO));
-                        componentMessageCallback.show(OverviewPanel.this,
-                                "Loaded Wallet Statement \u2014 " + stmt.getMaskedWalletId(),
-                                new JScrollPane(area),
-                                JOptionPane.INFORMATION_MESSAGE);
-                    });
+            importStatementAsync(chooser.getSelectedFile().toPath()).whenComplete((stmt, err) -> SwingUiSupport.runOnEdt(() -> {
+                if (err != null) {
+                    Throwable cause = SwingUiSupport.unwrapCause(err);
+                    showMessage("Invalid Statement File",
+                            SwingUiSupport.extractErrorMessage(cause),
+                            JOptionPane.ERROR_MESSAGE);
+                } else if (stmt != null) {
+                    JTextArea area = new JTextArea(stmt.toDisplaySummary(), 18, 68);
+                    area.setEditable(false);
+                    area.setFont(UiTheme.font(UiTheme.FontRole.MONO));
+                    componentMessageCallback.show(OverviewPanel.this,
+                            "Loaded Wallet Statement \u2014 " + stmt.getMaskedWalletId(),
+                            new JScrollPane(area),
+                            JOptionPane.INFORMATION_MESSAGE);
                 }
-            });
+            }));
         }
     }
 
@@ -987,13 +996,32 @@ public class OverviewPanel extends JPanel {
         chooser.setSelectedFile(new File(
                 OtogConfig.getInstance().getReceiptFilePrefix() + selected.getReferenceNumber() + ".txt"));
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            Path selectedPath = chooser.getSelectedFile().toPath();
-            if (chooser.getFileFilter() == csvFilter
-                    && !selectedPath.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".csv")) {
-                selectedPath = selectedPath.resolveSibling(selectedPath.getFileName() + ".csv");
-            }
-            exportSelectedReceiptAsync(selectedPath);
+            Path selectedPath = resolveSelectedPathWithExtension(chooser, txtFilter, csvFilter);
+            exportSelectedReceiptAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
+                if (err != null) {
+                    Throwable cause = SwingUiSupport.unwrapCause(err);
+                    showMessage("Receipt Save Failed",
+                            SwingUiSupport.extractErrorMessage(cause),
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }));
         }
+    }
+
+    private static Path resolveSelectedPathWithExtension(JFileChooser chooser,
+                                                        FileNameExtensionFilter txtFilter,
+                                                        FileNameExtensionFilter csvFilter) {
+        Path selectedPath = chooser.getSelectedFile().toPath();
+        String fileName = selectedPath.getFileName() != null
+                ? selectedPath.getFileName().toString().toLowerCase(Locale.ROOT)
+                : "";
+        if (chooser.getFileFilter() == csvFilter && !fileName.endsWith(".csv")) {
+            return selectedPath.resolveSibling(selectedPath.getFileName() + ".csv");
+        }
+        if (chooser.getFileFilter() == txtFilter && !fileName.endsWith(".txt") && !fileName.endsWith(".csv")) {
+            return selectedPath.resolveSibling(selectedPath.getFileName() + ".txt");
+        }
+        return selectedPath;
     }
 
     public CompletableFuture<Path> exportStatementAsync(Path targetFile) {
@@ -1002,9 +1030,19 @@ public class OverviewPanel extends JPanel {
         Wallet wallet = SessionManager.getInstance().getCurrentWallet();
         List<Transaction> snapshotTxns = new ArrayList<>(loadedTransactions);
 
+        SwingUiSupport.runOnEdt(() -> {
+            if (btnExportStatement != null) {
+                btnExportStatement.setEnabled(false);
+            }
+            notifyStatus("Exporting wallet statement...");
+        });
+
         new SwingWorker<Path, Void>() {
             @Override
             protected Path doInBackground() {
+                lastFileIoExecutedOffEdt = !SwingUtilities.isEventDispatchThread();
+                SessionManager.getInstance().requireAuthentication();
+                SessionManager.getInstance().touchActivity();
                 Wallet latestWallet = (walletService != null && wallet != null && user != null)
                         ? walletService.getWalletByUserId(user.getUserId())
                         : wallet;
@@ -1013,18 +1051,21 @@ public class OverviewPanel extends JPanel {
 
             @Override
             protected void done() {
+                if (btnExportStatement != null) {
+                    btnExportStatement.setEnabled(true);
+                }
                 try {
                     Path saved = get();
                     notifyStatus("Statement exported to " + saved.getFileName());
-                    if (lblActivityFeedback != null) {
-                        lblActivityFeedback.setForeground(UiTheme.color(UiTheme.ColorRole.SUCCESS));
-                        lblActivityFeedback.setText("Exported statement: " + saved.getFileName());
-                    }
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.SUCCESS),
+                            "Exported statement: " + saved.getFileName());
                     future.complete(saved);
                 } catch (Exception ex) {
                     Throwable cause = SwingUiSupport.unwrapCause(ex);
                     String msg = SwingUiSupport.extractErrorMessage(cause);
                     notifyStatus("Statement export failed: " + msg);
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.ERROR),
+                            "Statement export failed: " + msg);
                     notifyOperationError(msg);
                     future.completeExceptionally(cause);
                 }
@@ -1035,26 +1076,40 @@ public class OverviewPanel extends JPanel {
 
     public CompletableFuture<StatementFileService.LoadedStatement> importStatementAsync(Path sourceFile) {
         CompletableFuture<StatementFileService.LoadedStatement> future = new CompletableFuture<>();
+
+        SwingUiSupport.runOnEdt(() -> {
+            if (btnLoadStatement != null) {
+                btnLoadStatement.setEnabled(false);
+            }
+            notifyStatus("Loading wallet statement file...");
+        });
+
         new SwingWorker<StatementFileService.LoadedStatement, Void>() {
             @Override
             protected StatementFileService.LoadedStatement doInBackground() {
+                lastFileIoExecutedOffEdt = !SwingUtilities.isEventDispatchThread();
+                SessionManager.getInstance().requireAuthentication();
+                SessionManager.getInstance().touchActivity();
                 return statementFileService.importWalletStatement(sourceFile);
             }
 
             @Override
             protected void done() {
+                if (btnLoadStatement != null) {
+                    btnLoadStatement.setEnabled(true);
+                }
                 try {
                     StatementFileService.LoadedStatement loaded = get();
                     notifyStatus("Loaded statement (" + loaded.getEntries().size() + " transactions).");
-                    if (lblActivityFeedback != null) {
-                        lblActivityFeedback.setForeground(UiTheme.color(UiTheme.ColorRole.SUCCESS));
-                        lblActivityFeedback.setText("Loaded statement for wallet " + loaded.getMaskedWalletId());
-                    }
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.SUCCESS),
+                            "Loaded statement for wallet " + loaded.getMaskedWalletId());
                     future.complete(loaded);
                 } catch (Exception ex) {
                     Throwable cause = SwingUiSupport.unwrapCause(ex);
                     String msg = SwingUiSupport.extractErrorMessage(cause);
                     notifyStatus("Statement load failed: " + msg);
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.ERROR),
+                            "Statement load failed: " + msg);
                     notifyOperationError(msg);
                     future.completeExceptionally(cause);
                 }
@@ -1066,28 +1121,57 @@ public class OverviewPanel extends JPanel {
     public CompletableFuture<Path> exportSelectedReceiptAsync(Path targetFile) {
         CompletableFuture<Path> future = new CompletableFuture<>();
         Transaction selected = getSelectedTransaction();
+
+        SwingUiSupport.runOnEdt(() -> {
+            if (btnExportReceipt != null) {
+                btnExportReceipt.setEnabled(false);
+            }
+            notifyStatus("Saving receipt file...");
+        });
+
         new SwingWorker<Path, Void>() {
             @Override
             protected Path doInBackground() {
+                lastFileIoExecutedOffEdt = !SwingUtilities.isEventDispatchThread();
+                SessionManager.getInstance().requireAuthentication();
+                SessionManager.getInstance().touchActivity();
                 return statementFileService.exportReceipt(selected, targetFile);
             }
 
             @Override
             protected void done() {
+                if (btnExportReceipt != null) {
+                    btnExportReceipt.setEnabled(true);
+                }
                 try {
                     Path saved = get();
                     notifyStatus("Receipt saved to " + saved.getFileName());
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.SUCCESS),
+                            "Saved receipt: " + saved.getFileName());
                     future.complete(saved);
                 } catch (Exception ex) {
                     Throwable cause = SwingUiSupport.unwrapCause(ex);
                     String msg = SwingUiSupport.extractErrorMessage(cause);
                     notifyStatus("Receipt save failed: " + msg);
+                    setActivityFeedback(UiTheme.color(UiTheme.ColorRole.ERROR),
+                            "Receipt save failed: " + msg);
                     notifyOperationError(msg);
                     future.completeExceptionally(cause);
                 }
             }
         }.execute();
         return future;
+    }
+
+    private void setActivityFeedback(Color color, String message) {
+        if (lblActivityFeedback != null) {
+            lblActivityFeedback.setForeground(color);
+            lblActivityFeedback.setText(message);
+        }
+    }
+
+    public boolean isLastFileIoExecutedOffEdt() {
+        return lastFileIoExecutedOffEdt;
     }
 
     private boolean ensureInteractiveSession() {
