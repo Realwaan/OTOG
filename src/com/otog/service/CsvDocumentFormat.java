@@ -1,19 +1,16 @@
 package com.otog.service;
 
-import com.otog.exception.InvalidAmountException;
 import com.otog.exception.OtogException;
 import com.otog.exception.WalletException;
-import com.otog.model.TransactionStatus;
-import com.otog.model.TransactionType;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Concrete Bridge Implementor reading and writing masked RFC-4180 CSV statements
@@ -23,7 +20,14 @@ public class CsvDocumentFormat implements DocumentFormat {
 
     public static final String STATEMENT_HEADER = "OTOG-STATEMENT-CSV-V1";
     public static final String RECEIPT_HEADER = "OTOG-RECEIPT-CSV-V1";
-    private static final String COLUMN_HEADER = "timestamp,reference_number,type,direction,amount,fee,status,provider_reference,description";
+    private static final List<String> STATEMENT_COLUMN_HEADERS = List.of(
+            "timestamp", "reference_number", "type", "direction",
+            "amount", "fee", "status", "provider_reference", "description"
+    );
+    private static final String COLUMN_HEADER = String.join(",", STATEMENT_COLUMN_HEADERS);
+    private static final Set<String> ALLOWED_RECEIPT_KEYS = Set.of(
+            "REF", "SOURCE_WALLET", "DEST_WALLET", "CHECKSUM", "RECEIPT_BODY"
+    );
 
     @Override
     public String getFileExtension() {
@@ -42,24 +46,49 @@ public class CsvDocumentFormat implements DocumentFormat {
 
     @Override
     public void writeStatement(StatementData data, BufferedWriter writer) throws IOException {
+        String exportedAt = trimOrEmpty(data.exportedAt());
+        String maskedOwner = trimOrEmpty(data.maskedOwner());
+        String maskedWalletId = trimOrEmpty(data.maskedWalletId());
+        String currency = trimOrEmpty(data.currency());
+
+        List<StatementFileService.StatementEntry> normalizedEntries = new ArrayList<>(data.entries().size());
+        for (StatementFileService.StatementEntry entry : data.entries()) {
+            normalizedEntries.add(new StatementFileService.StatementEntry(
+                    StatementFileService.normalizeNewlines(entry.getTimestamp()),
+                    StatementFileService.normalizeNewlines(entry.getReferenceNumber()),
+                    entry.getType(),
+                    StatementFileService.normalizeNewlines(entry.getDirection()),
+                    entry.getAmount(),
+                    entry.getFee(),
+                    entry.getStatus(),
+                    StatementFileService.normalizeNewlines(entry.getProviderReference()),
+                    StatementFileService.normalizeNewlines(entry.getDescription())
+            ));
+        }
+
+        String checksum = StatementFileService.computeStatementChecksum(
+                STATEMENT_HEADER, exportedAt, maskedOwner, maskedWalletId, currency, data.balance(), normalizedEntries);
+
         writer.write(STATEMENT_HEADER);
         writer.newLine();
-        writer.write(csvRow("EXPORTED_AT", data.exportedAt()));
+        writer.write(csvRow("EXPORTED_AT", exportedAt));
         writer.newLine();
-        writer.write(csvRow("OWNER", data.maskedOwner()));
+        writer.write(csvRow("OWNER", maskedOwner));
         writer.newLine();
-        writer.write(csvRow("WALLET_ID", data.maskedWalletId()));
+        writer.write(csvRow("WALLET_ID", maskedWalletId));
         writer.newLine();
-        writer.write(csvRow("CURRENCY", data.currency()));
+        writer.write(csvRow("CURRENCY", currency));
         writer.newLine();
         writer.write(csvRow("BALANCE", PipeTextDocumentFormat.formatPlain(data.balance())));
         writer.newLine();
-        writer.write(csvRow("COUNT", Integer.toString(data.entries().size())));
+        writer.write(csvRow("COUNT", Integer.toString(normalizedEntries.size())));
+        writer.newLine();
+        writer.write(csvRow("CHECKSUM", checksum));
         writer.newLine();
         writer.write(COLUMN_HEADER);
         writer.newLine();
 
-        for (StatementFileService.StatementEntry entry : data.entries()) {
+        for (StatementFileService.StatementEntry entry : normalizedEntries) {
             writer.write(csvRow(
                     entry.getTimestamp(),
                     entry.getReferenceNumber(),
@@ -86,41 +115,37 @@ public class CsvDocumentFormat implements DocumentFormat {
         List<StatementFileService.StatementEntry> entries = new ArrayList<>();
         boolean inRows = false;
 
-        String line;
-        while ((line = reader.readLine()) != null) {
-            if (line.trim().isEmpty()) {
-                continue;
-            }
-            if (!inRows && COLUMN_HEADER.equals(line.trim())) {
+        List<String> cols;
+        while ((cols = readCsvRecord(reader)) != null) {
+            if (!inRows && cols.equals(STATEMENT_COLUMN_HEADERS)) {
                 inRows = true;
                 continue;
             }
-            List<String> cols = parseCsvLine(line);
             if (!inRows) {
-                if (cols.size() < 2) {
-                    throw new WalletException("Malformed CSV metadata line: " + line);
+                if (cols.size() != 2) {
+                    throw new WalletException("Malformed CSV metadata line: expected 2 columns.");
                 }
-                metadata.put(cols.get(0).trim(), cols.get(1).trim());
+                String key = cols.get(0).trim();
+                String value = cols.get(1).trim();
+                if (!PipeTextDocumentFormat.ALLOWED_STATEMENT_KEYS.contains(key)) {
+                    throw new WalletException("Unsupported metadata key in CSV statement file: " + key);
+                }
+                if (metadata.containsKey(key)) {
+                    throw new WalletException("Duplicate metadata key in CSV statement file: " + key);
+                }
+                metadata.put(key, value);
             } else {
-                if (cols.size() < 9) {
-                    throw new WalletException("Incomplete CSV transaction fields: " + line);
+                if (cols.size() != 9) {
+                    throw new WalletException("Invalid CSV transaction column count: expected 9 but found " + cols.size());
                 }
-                try {
-                    entries.add(new StatementFileService.StatementEntry(
-                            cols.get(0),
-                            cols.get(1),
-                            TransactionType.valueOf(cols.get(2)),
-                            cols.get(3),
-                            new BigDecimal(cols.get(4)),
-                            new BigDecimal(cols.get(5)),
-                            TransactionStatus.valueOf(cols.get(6)),
-                            cols.get(7),
-                            cols.get(8)
-                    ));
-                } catch (IllegalArgumentException ex) {
-                    throw new InvalidAmountException("Corrupted CSV transaction row: " + ex.getMessage());
-                }
+                entries.add(PipeTextDocumentFormat.parseValidatedEntry(
+                        cols.get(0), cols.get(1), cols.get(2), cols.get(3),
+                        cols.get(4), cols.get(5), cols.get(6), cols.get(7), cols.get(8)));
             }
+        }
+
+        if (!inRows) {
+            throw new WalletException("CSV statement file is missing transaction column header.");
         }
 
         return PipeTextDocumentFormat.buildValidatedStatement(STATEMENT_HEADER, metadata, entries);
@@ -128,17 +153,25 @@ public class CsvDocumentFormat implements DocumentFormat {
 
     @Override
     public void writeReceipt(ReceiptData data, BufferedWriter writer) throws IOException {
+        String ref = trimOrEmpty(data.referenceNumber());
+        String src = trimOrEmpty(data.maskedSourceWallet());
+        String dst = trimOrEmpty(data.maskedTargetWallet());
+        String body = StatementFileService.normalizeReceiptBody(data.receiptBody());
+        String checksum = StatementFileService.computeReceiptChecksum(RECEIPT_HEADER, ref, src, dst, body);
+
         writer.write(RECEIPT_HEADER);
         writer.newLine();
         writer.write("field,value");
         writer.newLine();
-        writer.write(csvRow("REF", data.referenceNumber()));
+        writer.write(csvRow("REF", ref));
         writer.newLine();
-        writer.write(csvRow("SOURCE_WALLET", data.maskedSourceWallet()));
+        writer.write(csvRow("SOURCE_WALLET", src));
         writer.newLine();
-        writer.write(csvRow("DEST_WALLET", data.maskedTargetWallet()));
+        writer.write(csvRow("DEST_WALLET", dst));
         writer.newLine();
-        writer.write(csvRow("RECEIPT_BODY", data.receiptBody() != null ? data.receiptBody() : ""));
+        writer.write(csvRow("CHECKSUM", checksum));
+        writer.newLine();
+        writer.write(csvRow("RECEIPT_BODY", body));
         writer.newLine();
     }
 
@@ -148,31 +181,47 @@ public class CsvDocumentFormat implements DocumentFormat {
         if (firstLine == null || !RECEIPT_HEADER.equals(firstLine.trim())) {
             throw new WalletException("Invalid or unsupported CSV receipt file header.");
         }
-        StringBuilder content = new StringBuilder();
-        boolean foundBody = false;
-        String line;
-        while ((line = reader.readLine()) != null) {
-            if (!foundBody) {
-                List<String> cols = parseCsvLine(line);
-                if (cols.size() >= 2 && "RECEIPT_BODY".equals(cols.get(0).trim())) {
-                    content.append(cols.get(1));
-                    foundBody = true;
-                }
-            } else {
-                content.append('\n').append(stripTrailingQuote(line));
-            }
+        List<String> headerCols = readCsvRecord(reader);
+        if (headerCols == null || !List.of("field", "value").equals(headerCols)) {
+            throw new WalletException("CSV receipt file is missing expected 'field,value' header.");
         }
-        if (content.isEmpty()) {
+
+        Map<String, String> fields = new LinkedHashMap<>();
+        List<String> cols;
+        while ((cols = readCsvRecord(reader)) != null) {
+            if (cols.size() != 2) {
+                throw new WalletException("Malformed CSV receipt row: expected 2 columns.");
+            }
+            String key = cols.get(0).trim();
+            if (!ALLOWED_RECEIPT_KEYS.contains(key)) {
+                throw new WalletException("Unsupported field in CSV receipt file: " + key);
+            }
+            if (fields.containsKey(key)) {
+                throw new WalletException("Duplicate field in CSV receipt file: " + key);
+            }
+            String value = "RECEIPT_BODY".equals(key)
+                    ? StatementFileService.normalizeReceiptBody(cols.get(1))
+                    : cols.get(1).trim();
+            fields.put(key, value);
+        }
+
+        String body = fields.get("RECEIPT_BODY");
+        if (body == null || body.isEmpty()) {
             throw new OtogException("CSV receipt file contains no receipt body.");
         }
-        return content.toString();
+        String ref = PipeTextDocumentFormat.requireNonBlankMetadata(fields, "REF", "CSV receipt");
+        String src = PipeTextDocumentFormat.requireNonBlankMetadata(fields, "SOURCE_WALLET", "CSV receipt");
+        String dst = PipeTextDocumentFormat.requireNonBlankMetadata(fields, "DEST_WALLET", "CSV receipt");
+        String checksum = PipeTextDocumentFormat.requireNonBlankMetadata(fields, "CHECKSUM", "CSV receipt");
+        String expectedChecksum = StatementFileService.computeReceiptChecksum(RECEIPT_HEADER, ref, src, dst, body);
+        if (!StatementFileService.checksumMatches(expectedChecksum, checksum)) {
+            throw new WalletException("CSV receipt file integrity check failed: file appears tampered or corrupted.");
+        }
+        return body;
     }
 
-    private static String stripTrailingQuote(String line) {
-        if (line.endsWith("\"") && !line.endsWith("\"\"")) {
-            return line.substring(0, line.length() - 1).replace("\"\"", "\"");
-        }
-        return line.replace("\"\"", "\"");
+    private static String trimOrEmpty(String raw) {
+        return raw != null ? raw.trim() : "";
     }
 
     private static String csvRow(String... values) {
@@ -190,42 +239,108 @@ public class CsvDocumentFormat implements DocumentFormat {
         if (raw == null) {
             return "\"\"";
         }
-        String cleaned = raw.replace("\r\n", "\n").replace("\r", "\n");
+        String cleaned = StatementFileService.normalizeNewlines(raw);
         if (cleaned.contains(",") || cleaned.contains("\"") || cleaned.contains("\n")) {
             return "\"" + cleaned.replace("\"", "\"\"") + "\"";
         }
         return cleaned;
     }
 
-    private static List<String> parseCsvLine(String line) {
-        List<String> fields = new ArrayList<>();
-        StringBuilder current = new StringBuilder();
-        boolean inQuotes = false;
-        for (int i = 0; i < line.length(); i++) {
-            char ch = line.charAt(i);
-            if (inQuotes) {
-                if (ch == '"') {
-                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                        current.append('"');
-                        i++;
+    private static List<String> readCsvRecord(BufferedReader reader) throws IOException {
+        while (true) {
+            List<String> fields = new ArrayList<>();
+            StringBuilder current = new StringBuilder();
+            boolean inQuotes = false;
+            boolean justClosedQuote = false;
+            boolean started = false;
+
+            while (true) {
+                int c = reader.read();
+                if (!started) {
+                    if (c == -1) {
+                        return null;
+                    }
+                    if (c == '\r' || c == '\n') {
+                        continue;
+                    }
+                    started = true;
+                }
+
+                if (inQuotes) {
+                    if (c == -1) {
+                        throw new WalletException("Malformed CSV record: unterminated quoted field.");
+                    }
+                    if (c == '"') {
+                        reader.mark(1);
+                        int next = reader.read();
+                        if (next == '"') {
+                            current.append('"');
+                        } else {
+                            inQuotes = false;
+                            justClosedQuote = true;
+                            if (next != -1) {
+                                reader.reset();
+                            }
+                        }
+                    } else if (c == '\r') {
+                        reader.mark(1);
+                        int next = reader.read();
+                        if (next != '\n' && next != -1) {
+                            reader.reset();
+                        }
+                        current.append('\n');
                     } else {
-                        inQuotes = false;
+                        current.append((char) c);
+                    }
+                } else if (justClosedQuote) {
+                    if (c == ',') {
+                        fields.add(current.toString());
+                        current.setLength(0);
+                        justClosedQuote = false;
+                    } else if (c == '\r') {
+                        reader.mark(1);
+                        int next = reader.read();
+                        if (next != '\n' && next != -1) {
+                            reader.reset();
+                        }
+                        fields.add(current.toString());
+                        break;
+                    } else if (c == '\n' || c == -1) {
+                        fields.add(current.toString());
+                        break;
+                    } else {
+                        throw new WalletException("Malformed CSV record: unexpected character after closing quote.");
                     }
                 } else {
-                    current.append(ch);
-                }
-            } else {
-                if (ch == '"') {
-                    inQuotes = true;
-                } else if (ch == ',') {
-                    fields.add(current.toString());
-                    current.setLength(0);
-                } else {
-                    current.append(ch);
+                    if (c == '"') {
+                        if (current.length() == 0) {
+                            inQuotes = true;
+                        } else {
+                            throw new WalletException("Malformed CSV record: unexpected quote inside unquoted field.");
+                        }
+                    } else if (c == ',') {
+                        fields.add(current.toString());
+                        current.setLength(0);
+                    } else if (c == '\r') {
+                        reader.mark(1);
+                        int next = reader.read();
+                        if (next != '\n' && next != -1) {
+                            reader.reset();
+                        }
+                        fields.add(current.toString());
+                        break;
+                    } else if (c == '\n' || c == -1) {
+                        fields.add(current.toString());
+                        break;
+                    } else {
+                        current.append((char) c);
+                    }
                 }
             }
+
+            if (!(fields.size() == 1 && fields.get(0).trim().isEmpty())) {
+                return fields;
+            }
         }
-        fields.add(current.toString());
-        return fields;
     }
 }

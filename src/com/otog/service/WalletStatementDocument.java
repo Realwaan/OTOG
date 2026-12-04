@@ -3,7 +3,6 @@ package com.otog.service;
 import com.otog.exception.WalletException;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -23,23 +22,18 @@ public class WalletStatementDocument extends ExportableDocument {
         if (data == null) {
             throw new WalletException("Cannot export statement: statement data is required.");
         }
-        if (targetFile == null) {
-            throw new WalletException("Cannot export statement: target file path is required.");
-        }
+        Path normalized = requireWritableFile(targetFile, "Statement");
         try {
-            ensureParentDirectory(targetFile);
-            try (BufferedWriter writer = Files.newBufferedWriter(targetFile, StandardCharsets.UTF_8)) {
-                format.writeStatement(data, writer);
-            }
-            return targetFile;
+            writeAtomically(normalized, writer -> format.writeStatement(data, writer));
+            return normalized;
         } catch (IOException ex) {
             throw new WalletException("Failed to write wallet statement file: " + ex.getMessage(), ex);
         }
     }
 
     public StatementFileService.LoadedStatement importFrom(Path sourceFile) {
-        requireExistingFile(sourceFile, "Statement");
-        try (BufferedReader reader = Files.newBufferedReader(sourceFile, StandardCharsets.UTF_8)) {
+        Path normalized = requireExistingFile(sourceFile, "Statement");
+        try (BufferedReader reader = Files.newBufferedReader(normalized, StandardCharsets.UTF_8)) {
             return format.readStatement(reader);
         } catch (IOException ex) {
             throw new WalletException("Failed to read wallet statement file: " + ex.getMessage(), ex);
