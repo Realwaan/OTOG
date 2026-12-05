@@ -889,7 +889,9 @@ public class MerchantQrPanel extends JPanel {
         if (!target.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".png")) {
             target = new File(target.getParentFile(), target.getName() + ".png");
         }
-        exportGeneratedQrAsync(target.toPath());
+        if (SwingUiSupport.confirmExportTarget(this, target.toPath())) {
+            exportGeneratedQrAsync(target.toPath());
+        }
     }
 
     public CompletableFuture<Path> exportGeneratedQrAsync(Path targetFile) {

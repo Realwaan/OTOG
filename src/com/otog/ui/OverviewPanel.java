@@ -936,6 +936,9 @@ public class OverviewPanel extends JPanel {
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
             Path selectedPath = resolveSelectedPathWithExtension(
                     chooser.getSelectedFile().toPath(), chooser.getFileFilter(), txtFilter, csvFilter);
+            if (!SwingUiSupport.confirmExportTarget(this, selectedPath)) {
+                return;
+            }
             exportStatementAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
                 if (err != null) {
                     Throwable cause = SwingUiSupport.unwrapCause(err);
@@ -1000,6 +1003,9 @@ public class OverviewPanel extends JPanel {
         if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
             Path selectedPath = resolveSelectedPathWithExtension(
                     chooser.getSelectedFile().toPath(), chooser.getFileFilter(), txtFilter, csvFilter);
+            if (!SwingUiSupport.confirmExportTarget(this, selectedPath)) {
+                return;
+            }
             exportSelectedReceiptAsync(selectedPath).whenComplete((saved, err) -> SwingUiSupport.runOnEdt(() -> {
                 if (err != null) {
                     Throwable cause = SwingUiSupport.unwrapCause(err);

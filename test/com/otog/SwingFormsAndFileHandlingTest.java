@@ -509,6 +509,10 @@ public class SwingFormsAndFileHandlingTest {
         assertTrue(iml.contains("file://$MODULE_DIR$/config"), "OTOG.iml must register config/ as resources");
         assertTrue(iml.contains("name=\"lib\""), "OTOG.iml must depend on lib project library");
 
+        String misc = Files.readString(Paths.get(".idea/misc.xml"), StandardCharsets.UTF_8);
+        assertTrue(misc.contains("file://$PROJECT_DIR$/out/idea"),
+                "IntelliJ must use a separate output directory from command-line builds");
+
         String appRun = Files.readString(Paths.get(".idea/runConfigurations/OTOG_E_Wallet.xml"), StandardCharsets.UTF_8);
         assertTrue(appRun.contains("value=\"UserLogin\""), "App run configuration must launch UserLogin");
         assertTrue(appRun.contains("module name=\"OTOG\""), "App run configuration must target OTOG module");

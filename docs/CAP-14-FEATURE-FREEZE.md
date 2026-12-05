@@ -76,7 +76,7 @@ All demo seeds are externalized in `config/otog.properties` and provisioned idem
 - Run **OTOG E-Wallet** to launch the desktop application.
 - Run **OTOG All Tests** to execute the JUnit 5 suite.
 
-For demo maintenance, duplicate **OTOG E-Wallet** in **Run → Edit Configurations** and enter one of these values in **Program arguments**.
+Select the shared **OTOG Verify**, **OTOG Seed Demo** or **OTOG Reset Demo** configuration. Each launches the same entry point with the corresponding argument below.
 
 | Argument | Purpose |
 | :--- | :--- |

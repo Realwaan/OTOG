@@ -469,7 +469,15 @@ public class WalletService implements WalletOperations, InvestmentService, LoanS
                     "Access denied: Cannot clone another wallet's transaction " + key);
         }
 
-        return ReceiptBuilder.createRepeatDraft(txn, newReferenceNumber);
+        Transaction draft = ReceiptBuilder.createRepeatDraft(txn, newReferenceNumber);
+        if (draft instanceof SendMoneyTransaction transfer && cleanWalletId.equals(txn.getTargetWalletId())) {
+            transfer.setSourceWalletId(cleanWalletId);
+            transfer.setTargetWalletId(txn.getSourceWalletId());
+            transfer.setRecipientNumber(txn.getSourceWalletId());
+            transfer.setNote(null);
+            transfer.setDescription(null);
+        }
+        return draft;
     }
 
     @Override

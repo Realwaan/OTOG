@@ -45,6 +45,9 @@ public class BigDecimalMoneyValidationTest {
 
     @Test
     void testPrecisionAndScaleEnforcement() {
+        assertThrows(InvalidAmountException.class, () -> MoneyUtil.parse("1.001"));
+        assertEquals(new BigDecimal("1.00"), MoneyUtil.parse("1.000"));
+
         // Valid 2-decimal scale
         BigDecimal valid = MoneyUtil.validatePositiveAmount(new BigDecimal("123.45"));
         assertEquals(2, valid.scale());

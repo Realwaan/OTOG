@@ -492,7 +492,7 @@ public class UserLogin extends JFrame {
                         }
                     }
 
-                    String issuedOtp = authService.issueTwoFactorOtp(user.getUserId());
+                    String issuedOtp = authService.beginTwoFactorLogin(user.getUserId());
                     return LoginOutcome.success(user, wallet, identifierKey, issuedOtp);
                 }
 

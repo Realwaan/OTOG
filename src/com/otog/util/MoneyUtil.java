@@ -112,6 +112,7 @@ public final class MoneyUtil {
         }
         try {
             BigDecimal bd = new BigDecimal(str.trim());
+            validateScale(bd);
             return bd.setScale(DEFAULT_SCALE, DEFAULT_ROUNDING);
         } catch (NumberFormatException e) {
             throw new InvalidAmountException("Invalid number format for monetary amount: " + str, e);
