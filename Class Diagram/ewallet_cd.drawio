@@ -1,0 +1,1213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="ewallet_cd" name="OTOG E-Wallet">
+    <mxGraphModel dx="1220" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="3090" pageHeight="2360" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UserLogin" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="57.81" y="219.88" width="305" height="67" />
+        </mxCell>
+        <mxCell id="UserLogin_title" value="UserLogin" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="UserLogin" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="305" height="33" />
+        </mxCell>
+        <mxCell id="UserLogin_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="UserLogin" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="305" height="1" />
+        </mxCell>
+        <mxCell id="UserLogin_section0_line0" value="+ openDashboard(): com.otog.ui.Main" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="UserLogin" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="290" height="22" />
+        </mxCell>
+        <mxCell id="Main" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="591.63" y="219.88" width="362" height="133" />
+        </mxCell>
+        <mxCell id="Main_title" value="Main" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="362" height="33" />
+        </mxCell>
+        <mxCell id="Main_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="362" height="1" />
+        </mxCell>
+        <mxCell id="Main_section0_line0" value="- walletService: WalletOperations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="347" height="22" />
+        </mxCell>
+        <mxCell id="Main_section0_line1" value="- loanService: LoanService" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="347" height="22" />
+        </mxCell>
+        <mxCell id="Main_section0_line2" value="- investmentService: InvestmentService" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="347" height="22" />
+        </mxCell>
+        <mxCell id="Main_section0_line3" value="- overviewPanel: OverviewPanel" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="347" height="22" />
+        </mxCell>
+        <mxCell id="AuthService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="57.81" y="475.84" width="305" height="172" />
+        </mxCell>
+        <mxCell id="AuthService_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="305" height="19" />
+        </mxCell>
+        <mxCell id="AuthService_title" value="AuthService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="305" height="34" />
+        </mxCell>
+        <mxCell id="AuthService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="305" height="1" />
+        </mxCell>
+        <mxCell id="AuthService_section0_line0" value="+ authenticatePassword(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="290" height="22" />
+        </mxCell>
+        <mxCell id="AuthService_section0_line1" value="    usernameOrMobile: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="290" height="22" />
+        </mxCell>
+        <mxCell id="AuthService_section0_line2" value="    rawPassword: String): Optional&lt;User&gt;" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="100" width="290" height="22" />
+        </mxCell>
+        <mxCell id="AuthService_section0_line3" value="+ verifyPin(userId: String, rawPin: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="122" width="290" height="22" />
+        </mxCell>
+        <mxCell id="AuthService_section0_line4" value="    boolean" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="144" width="290" height="22" />
+        </mxCell>
+        <mxCell id="AuthServiceImpl" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="57.81" y="717.22" width="305" height="67" />
+        </mxCell>
+        <mxCell id="AuthServiceImpl_title" value="AuthServiceImpl" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="AuthServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="305" height="33" />
+        </mxCell>
+        <mxCell id="AuthServiceImpl_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="AuthServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="305" height="1" />
+        </mxCell>
+        <mxCell id="AuthServiceImpl_section0_line0" value="- otpService: OtpService" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AuthServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="290" height="22" />
+        </mxCell>
+        <mxCell id="OtpService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="57.81" y="911.62" width="305" height="111" />
+        </mxCell>
+        <mxCell id="OtpService_title" value="OtpService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="OtpService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="305" height="33" />
+        </mxCell>
+        <mxCell id="OtpService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="OtpService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="305" height="1" />
+        </mxCell>
+        <mxCell id="OtpService_section0_line0" value="+ generateOtp(userId: String): String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="OtpService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="290" height="22" />
+        </mxCell>
+        <mxCell id="OtpService_section0_line1" value="+ verifyOtp(userId: String, code: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="OtpService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="290" height="22" />
+        </mxCell>
+        <mxCell id="OtpService_section0_line2" value="    boolean" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="OtpService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="290" height="22" />
+        </mxCell>
+        <mxCell id="SessionManager" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="57.81" y="1193.5" width="305" height="145" />
+        </mxCell>
+        <mxCell id="SessionManager_title" value="SessionManager" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="305" height="33" />
+        </mxCell>
+        <mxCell id="SessionManager_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="305" height="1" />
+        </mxCell>
+        <mxCell id="SessionManager_section0_line0" value="- currentUser: User" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="290" height="22" />
+        </mxCell>
+        <mxCell id="SessionManager_section0_line1" value="- currentWallet: Wallet" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="290" height="22" />
+        </mxCell>
+        <mxCell id="SessionManager_rule1" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="0" y="89" width="305" height="1" />
+        </mxCell>
+        <mxCell id="SessionManager_section1_line0" value="+ login(user: User, wallet: Wallet): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="95" width="290" height="22" />
+        </mxCell>
+        <mxCell id="SessionManager_section1_line1" value="+ logout(): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SessionManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="117" width="290" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="589.17" y="475.84" width="370" height="194" />
+        </mxCell>
+        <mxCell id="WalletOperations_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="370" height="19" />
+        </mxCell>
+        <mxCell id="WalletOperations_title" value="WalletOperations" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="370" height="34" />
+        </mxCell>
+        <mxCell id="WalletOperations_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="370" height="1" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line0" value="+ getBalance(walletId: String): BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="355" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line1" value="+ getWalletByUserId(userId: String): Wallet" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="355" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line2" value="+ transfer(referenceNumber: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="100" width="355" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line3" value="    sourceWalletId: String, targetWalletId: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="122" width="355" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line4" value="    amount: BigDecimal, fee: BigDecimal," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="144" width="355" height="22" />
+        </mxCell>
+        <mxCell id="WalletOperations_section0_line5" value="    description: String): Transaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletOperations" vertex="1">
+          <mxGeometry as="geometry" x="10" y="166" width="355" height="22" />
+        </mxCell>
+        <mxCell id="ProtectedWalletOperationsProxy" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="387.45" y="717.22" width="389" height="67" />
+        </mxCell>
+        <mxCell id="ProtectedWalletOperationsProxy_title" value="ProtectedWalletOperationsProxy" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="ProtectedWalletOperationsProxy" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="389" height="33" />
+        </mxCell>
+        <mxCell id="ProtectedWalletOperationsProxy_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="ProtectedWalletOperationsProxy" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="389" height="1" />
+        </mxCell>
+        <mxCell id="ProtectedWalletOperationsProxy_section0_line0" value="- delegate: WalletOperations" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="ProtectedWalletOperationsProxy" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="374" height="22" />
+        </mxCell>
+        <mxCell id="WalletService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="795.18" y="717.22" width="355" height="287" />
+        </mxCell>
+        <mxCell id="WalletService_title" value="WalletService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="355" height="33" />
+        </mxCell>
+        <mxCell id="WalletService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="355" height="1" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line0" value="+ payBill(referenceNumber: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line1" value="    sourceWalletId: String, billerName: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line2" value="    billerReference: String, amount: BigDecimal," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line3" value="    fee: BigDecimal, description: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line4" value="    Transaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line5" value="+ invest(referenceNumber: String, walletId: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="149" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line6" value="    product: String, amount: BigDecimal," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="171" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line7" value="    units: BigDecimal): InvestMoneyTransaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="193" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line8" value="+ applyForLoan(referenceNumber: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="215" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line9" value="    walletId: String, principal: BigDecimal):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="237" width="340" height="22" />
+        </mxCell>
+        <mxCell id="WalletService_section0_line10" value="    LoanTransaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="259" width="340" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1161.12" y="436.96" width="303" height="133" />
+        </mxCell>
+        <mxCell id="SendMoneyService_title" value="SendMoneyService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="303" height="33" />
+        </mxCell>
+        <mxCell id="SendMoneyService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="303" height="1" />
+        </mxCell>
+        <mxCell id="SendMoneyService_section0_line0" value="+ sendMoney(senderUserId: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="288" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyService_section0_line1" value="    recipientIdentifier: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="288" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyService_section0_line2" value="    amount: BigDecimal, fee: BigDecimal," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="288" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyService_section0_line3" value="    note: String, pin: String): Transaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="288" height="22" />
+        </mxCell>
+        <mxCell id="MerchantQrService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1161.12" y="610.3" width="303" height="111" />
+        </mxCell>
+        <mxCell id="MerchantQrService_title" value="MerchantQrService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="MerchantQrService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="303" height="33" />
+        </mxCell>
+        <mxCell id="MerchantQrService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="MerchantQrService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="303" height="1" />
+        </mxCell>
+        <mxCell id="MerchantQrService_section0_line0" value="+ confirmAndPay(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="MerchantQrService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="288" height="22" />
+        </mxCell>
+        <mxCell id="MerchantQrService_section0_line1" value="    preview: MerchantPaymentPreview," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="MerchantQrService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="288" height="22" />
+        </mxCell>
+        <mxCell id="MerchantQrService_section0_line2" value="    rawPin: String): Transaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="MerchantQrService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="288" height="22" />
+        </mxCell>
+        <mxCell id="WalletRepository" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="414.51" y="1055.8" width="300" height="89" />
+        </mxCell>
+        <mxCell id="WalletRepository_title" value="WalletRepository" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="WalletRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="300" height="33" />
+        </mxCell>
+        <mxCell id="WalletRepository_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="WalletRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="300" height="1" />
+        </mxCell>
+        <mxCell id="WalletRepository_section0_line0" value="+ findById(walletId: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="285" height="22" />
+        </mxCell>
+        <mxCell id="WalletRepository_section0_line1" value="    Optional&lt;Wallet&gt;" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="285" height="22" />
+        </mxCell>
+        <mxCell id="TransactionRepository" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="762.6" y="1055.8" width="295" height="89" />
+        </mxCell>
+        <mxCell id="TransactionRepository_title" value="TransactionRepository" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="TransactionRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="295" height="33" />
+        </mxCell>
+        <mxCell id="TransactionRepository_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="TransactionRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="295" height="1" />
+        </mxCell>
+        <mxCell id="TransactionRepository_section0_line0" value="+ findByWalletId(walletId: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="280" height="22" />
+        </mxCell>
+        <mxCell id="TransactionRepository_section0_line1" value="    List&lt;Transaction&gt;" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="280" height="22" />
+        </mxCell>
+        <mxCell id="LedgerRepository" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1118.07" y="1055.8" width="316" height="89" />
+        </mxCell>
+        <mxCell id="LedgerRepository_title" value="LedgerRepository" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="LedgerRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="316" height="33" />
+        </mxCell>
+        <mxCell id="LedgerRepository_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="LedgerRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="316" height="1" />
+        </mxCell>
+        <mxCell id="LedgerRepository_section0_line0" value="+ findByTransactionId(transactionId: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="301" height="22" />
+        </mxCell>
+        <mxCell id="LedgerRepository_section0_line1" value="    List&lt;LedgerEntry&gt;" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="301" height="22" />
+        </mxCell>
+        <mxCell id="DatabaseManager" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="729.39" y="1295.56" width="362" height="111" />
+        </mxCell>
+        <mxCell id="DatabaseManager_title" value="DatabaseManager" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="DatabaseManager" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="362" height="33" />
+        </mxCell>
+        <mxCell id="DatabaseManager_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="DatabaseManager" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="362" height="1" />
+        </mxCell>
+        <mxCell id="DatabaseManager_section0_line0" value="+ getConnection(): Connection" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DatabaseManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="347" height="22" />
+        </mxCell>
+        <mxCell id="DatabaseManager_section0_line1" value="+ executeInTransaction(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DatabaseManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="347" height="22" />
+        </mxCell>
+        <mxCell id="DatabaseManager_section0_line2" value="    action: TransactionCallback&lt;T&gt;): T" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DatabaseManager" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="347" height="22" />
+        </mxCell>
+        <mxCell id="Credential" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="36.9" y="1604.24" width="293" height="177" />
+        </mxCell>
+        <mxCell id="Credential_title" value="Credential" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="293" height="33" />
+        </mxCell>
+        <mxCell id="Credential_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="293" height="1" />
+        </mxCell>
+        <mxCell id="Credential_section0_line0" value="- userId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="278" height="22" />
+        </mxCell>
+        <mxCell id="Credential_section0_line1" value="- passwordHash: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="278" height="22" />
+        </mxCell>
+        <mxCell id="Credential_section0_line2" value="- pinHash: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="278" height="22" />
+        </mxCell>
+        <mxCell id="Credential_section0_line3" value="- lockedUntil: LocalDateTime" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="278" height="22" />
+        </mxCell>
+        <mxCell id="Credential_section0_line4" value="- failedAttempts: int" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="278" height="22" />
+        </mxCell>
+        <mxCell id="Credential_section0_line5" value="- pinFailedAttempts: int" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Credential" vertex="1">
+          <mxGeometry as="geometry" x="10" y="149" width="278" height="22" />
+        </mxCell>
+        <mxCell id="User" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="414.51" y="1604.24" width="276" height="155" />
+        </mxCell>
+        <mxCell id="User_title" value="User" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="276" height="33" />
+        </mxCell>
+        <mxCell id="User_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="276" height="1" />
+        </mxCell>
+        <mxCell id="User_section0_line0" value="- userId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="261" height="22" />
+        </mxCell>
+        <mxCell id="User_section0_line1" value="- name: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="261" height="22" />
+        </mxCell>
+        <mxCell id="User_section0_line2" value="- mobileNumber: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="261" height="22" />
+        </mxCell>
+        <mxCell id="User_section0_line3" value="- role: UserRole" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="261" height="22" />
+        </mxCell>
+        <mxCell id="User_section0_line4" value="- status: UserStatus" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="User" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="261" height="22" />
+        </mxCell>
+        <mxCell id="Wallet" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="777.36" y="1604.24" width="298" height="211" />
+        </mxCell>
+        <mxCell id="Wallet_title" value="Wallet" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="298" height="33" />
+        </mxCell>
+        <mxCell id="Wallet_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="298" height="1" />
+        </mxCell>
+        <mxCell id="Wallet_section0_line0" value="- walletId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_section0_line1" value="- userId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_section0_line2" value="- balance: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_section0_line3" value="- currency: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_section0_line4" value="- status: WalletStatus" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_rule1" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="0" y="155" width="298" height="1" />
+        </mxCell>
+        <mxCell id="Wallet_section1_line0" value="+ debit(amount: BigDecimal): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="161" width="283" height="22" />
+        </mxCell>
+        <mxCell id="Wallet_section1_line1" value="+ credit(amount: BigDecimal): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Wallet" vertex="1">
+          <mxGeometry as="geometry" x="10" y="183" width="283" height="22" />
+        </mxCell>
+        <mxCell id="LedgerEntry" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1164.81" y="1604.24" width="299" height="155" />
+        </mxCell>
+        <mxCell id="LedgerEntry_title" value="LedgerEntry" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="299" height="33" />
+        </mxCell>
+        <mxCell id="LedgerEntry_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="299" height="1" />
+        </mxCell>
+        <mxCell id="LedgerEntry_section0_line0" value="- ledgerEntryId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="284" height="22" />
+        </mxCell>
+        <mxCell id="LedgerEntry_section0_line1" value="- transactionId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="284" height="22" />
+        </mxCell>
+        <mxCell id="LedgerEntry_section0_line2" value="- walletId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="284" height="22" />
+        </mxCell>
+        <mxCell id="LedgerEntry_section0_line3" value="- amount: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="284" height="22" />
+        </mxCell>
+        <mxCell id="LedgerEntry_section0_line4" value="- balanceAfter: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LedgerEntry" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="284" height="22" />
+        </mxCell>
+        <mxCell id="Transaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="587.94" y="1854.72" width="325" height="277" />
+        </mxCell>
+        <mxCell id="Transaction_title" value="Transaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="325" height="33" />
+        </mxCell>
+        <mxCell id="Transaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="325" height="1" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line0" value="- transactionId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line1" value="- referenceNumber: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line2" value="- amount: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line3" value="- fee: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line4" value="- type: TransactionType" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line5" value="- status: TransactionStatus" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="149" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line6" value="- sourceWalletId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="171" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section0_line7" value="- targetWalletId: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="193" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_rule1" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="221" width="325" height="1" />
+        </mxCell>
+        <mxCell id="Transaction_section1_line0" value="+ execute(): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="227" width="310" height="22" />
+        </mxCell>
+        <mxCell id="Transaction_section1_line1" value="+ getReceipt(): String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="Transaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="249" width="310" height="22" />
+        </mxCell>
+        <mxCell id="TransactionPrototype" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="94.71" y="1905.56" width="379" height="106" />
+        </mxCell>
+        <mxCell id="TransactionPrototype_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="TransactionPrototype" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="379" height="19" />
+        </mxCell>
+        <mxCell id="TransactionPrototype_title" value="TransactionPrototype" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="TransactionPrototype" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="379" height="34" />
+        </mxCell>
+        <mxCell id="TransactionPrototype_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="TransactionPrototype" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="379" height="1" />
+        </mxCell>
+        <mxCell id="TransactionPrototype_section0_line0" value="+ copyAsDraft(newReferenceNumber: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionPrototype" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="364" height="22" />
+        </mxCell>
+        <mxCell id="TransactionPrototype_section0_line1" value="    Transaction" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionPrototype" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="364" height="22" />
+        </mxCell>
+        <mxCell id="CashInOutTransaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="36.9" y="2196.96" width="266" height="89" />
+        </mxCell>
+        <mxCell id="CashInOutTransaction_title" value="CashInOutTransaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="CashInOutTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="CashInOutTransaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="CashInOutTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="266" height="1" />
+        </mxCell>
+        <mxCell id="CashInOutTransaction_section0_line0" value="- cashOperationType: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="CashInOutTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="251" height="22" />
+        </mxCell>
+        <mxCell id="CashInOutTransaction_section0_line1" value="- channel: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="CashInOutTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="251" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyTransaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="327.18" y="2196.96" width="266" height="89" />
+        </mxCell>
+        <mxCell id="SendMoneyTransaction_title" value="SendMoneyTransaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="SendMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="SendMoneyTransaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="SendMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="266" height="1" />
+        </mxCell>
+        <mxCell id="SendMoneyTransaction_section0_line0" value="- recipientNumber: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="251" height="22" />
+        </mxCell>
+        <mxCell id="SendMoneyTransaction_section0_line1" value="- note: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="SendMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="251" height="22" />
+        </mxCell>
+        <mxCell id="BillPaymentTransaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="617.46" y="2196.96" width="266" height="89" />
+        </mxCell>
+        <mxCell id="BillPaymentTransaction_title" value="BillPaymentTransaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="BillPaymentTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="BillPaymentTransaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="BillPaymentTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="266" height="1" />
+        </mxCell>
+        <mxCell id="BillPaymentTransaction_section0_line0" value="- billerName: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BillPaymentTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="251" height="22" />
+        </mxCell>
+        <mxCell id="BillPaymentTransaction_section0_line1" value="- billerReference: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BillPaymentTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="251" height="22" />
+        </mxCell>
+        <mxCell id="InvestMoneyTransaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="907.74" y="2196.96" width="266" height="89" />
+        </mxCell>
+        <mxCell id="InvestMoneyTransaction_title" value="InvestMoneyTransaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="InvestMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="InvestMoneyTransaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="InvestMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="266" height="1" />
+        </mxCell>
+        <mxCell id="InvestMoneyTransaction_section0_line0" value="- product: String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="InvestMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="251" height="22" />
+        </mxCell>
+        <mxCell id="InvestMoneyTransaction_section0_line1" value="- units: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="InvestMoneyTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="251" height="22" />
+        </mxCell>
+        <mxCell id="LoanTransaction" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1198.02" y="2196.96" width="266" height="133" />
+        </mxCell>
+        <mxCell id="LoanTransaction_title" value="LoanTransaction" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="LoanTransaction_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="266" height="1" />
+        </mxCell>
+        <mxCell id="LoanTransaction_section0_line0" value="- principal: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="251" height="22" />
+        </mxCell>
+        <mxCell id="LoanTransaction_section0_line1" value="- loanStatus: LoanStatus" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="251" height="22" />
+        </mxCell>
+        <mxCell id="LoanTransaction_section0_line2" value="- interestRate: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="251" height="22" />
+        </mxCell>
+        <mxCell id="LoanTransaction_section0_line3" value="- amountDue: BigDecimal" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="LoanTransaction" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="251" height="22" />
+        </mxCell>
+        <mxCell id="BankApiClient" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1616.9" y="286.2" width="269" height="67" />
+        </mxCell>
+        <mxCell id="BankApiClient_title" value="BankApiClient" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="BankApiClient" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="269" height="33" />
+        </mxCell>
+        <mxCell id="BankApiClient_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="BankApiClient" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="269" height="1" />
+        </mxCell>
+        <mxCell id="BankApiClient_section0_line0" value="- adapter: BankAdapter" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankApiClient" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="254" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1945.31" y="286.2" width="379" height="194" />
+        </mxCell>
+        <mxCell id="BankAdapter_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="379" height="19" />
+        </mxCell>
+        <mxCell id="BankAdapter_title" value="BankAdapter" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="379" height="34" />
+        </mxCell>
+        <mxCell id="BankAdapter_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="379" height="1" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line0" value="+ processCashIn(referenceNumber: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line1" value="    paymentMethod: PaymentMethod," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line2" value="    amount: BigDecimal): BankApiResponse" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="100" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line3" value="+ processCashOut(referenceNumber: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="122" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line4" value="    paymentMethod: PaymentMethod," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="144" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapter_section0_line5" value="    amount: BigDecimal): BankApiResponse" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="10" y="166" width="364" height="22" />
+        </mxCell>
+        <mxCell id="BankAdapterDecorator" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1631.66" y="521.8" width="336" height="67" />
+        </mxCell>
+        <mxCell id="BankAdapterDecorator_title" value="BankAdapterDecorator" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=3;fontSize=16;" parent="BankAdapterDecorator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="336" height="33" />
+        </mxCell>
+        <mxCell id="BankAdapterDecorator_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="BankAdapterDecorator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="336" height="1" />
+        </mxCell>
+        <mxCell id="BankAdapterDecorator_section0_line0" value="# delegate: BankAdapter" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="BankAdapterDecorator" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="321" height="22" />
+        </mxCell>
+        <mxCell id="MockBankAdapter" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2024.03" y="521.8" width="247" height="33" />
+        </mxCell>
+        <mxCell id="MockBankAdapter_title" value="MockBankAdapter" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="MockBankAdapter" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="247" height="33" />
+        </mxCell>
+        <mxCell id="ValidatingBankAdapterDecorator" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1616.9" y="654.4" width="341" height="33" />
+        </mxCell>
+        <mxCell id="ValidatingBankAdapterDecorator_title" value="ValidatingBankAdapterDecorator" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="ValidatingBankAdapterDecorator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="341" height="33" />
+        </mxCell>
+        <mxCell id="AuditingBankAdapterDecorator" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1974.83" y="654.4" width="341" height="33" />
+        </mxCell>
+        <mxCell id="AuditingBankAdapterDecorator_title" value="AuditingBankAdapterDecorator" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="AuditingBankAdapterDecorator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="341" height="33" />
+        </mxCell>
+        <mxCell id="AdminService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1623.19" y="862.2" width="283" height="194" />
+        </mxCell>
+        <mxCell id="AdminService_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="283" height="19" />
+        </mxCell>
+        <mxCell id="AdminService_title" value="AdminService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="283" height="34" />
+        </mxCell>
+        <mxCell id="AdminService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="283" height="1" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line0" value="+ suspendUser(adminUserId: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line1" value="    targetUserId: String, reason: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line2" value="    void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="100" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line3" value="+ reactivateUser(adminUserId: String," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="122" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line4" value="    targetUserId: String, reason: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="144" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminService_section0_line5" value="    void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="AdminService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="166" width="268" height="22" />
+        </mxCell>
+        <mxCell id="AdminServiceImpl" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2037.7" y="862.2" width="246" height="33" />
+        </mxCell>
+        <mxCell id="AdminServiceImpl_title" value="AdminServiceImpl" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="AdminServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="246" height="33" />
+        </mxCell>
+        <mxCell id="ProtectedAdminServiceProxy" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1958.98" y="963.0" width="325" height="67" />
+        </mxCell>
+        <mxCell id="ProtectedAdminServiceProxy_title" value="ProtectedAdminServiceProxy" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="ProtectedAdminServiceProxy" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="325" height="33" />
+        </mxCell>
+        <mxCell id="ProtectedAdminServiceProxy_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="ProtectedAdminServiceProxy" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="325" height="1" />
+        </mxCell>
+        <mxCell id="ProtectedAdminServiceProxy_section0_line0" value="- delegate: AdminService" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="ProtectedAdminServiceProxy" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="310" height="22" />
+        </mxCell>
+        <mxCell id="NotificationService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1623.19" y="1122.6" width="325" height="106" />
+        </mxCell>
+        <mxCell id="NotificationService_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="NotificationService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="325" height="19" />
+        </mxCell>
+        <mxCell id="NotificationService_title" value="NotificationService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="NotificationService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="325" height="34" />
+        </mxCell>
+        <mxCell id="NotificationService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="NotificationService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="325" height="1" />
+        </mxCell>
+        <mxCell id="NotificationService_section0_line0" value="+ dispatchAfterCommit(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="NotificationService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="310" height="22" />
+        </mxCell>
+        <mxCell id="NotificationService_section0_line1" value="    notification: Notification): boolean" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="NotificationService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="310" height="22" />
+        </mxCell>
+        <mxCell id="NotificationServiceImpl" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1982.35" y="1122.6" width="301" height="89" />
+        </mxCell>
+        <mxCell id="NotificationServiceImpl_title" value="NotificationServiceImpl" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="NotificationServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="301" height="33" />
+        </mxCell>
+        <mxCell id="NotificationServiceImpl_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="NotificationServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="301" height="1" />
+        </mxCell>
+        <mxCell id="NotificationServiceImpl_section0_line0" value="- notificationRepository:" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="NotificationServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="286" height="22" />
+        </mxCell>
+        <mxCell id="NotificationServiceImpl_section0_line1" value="    NotificationRepository" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="NotificationServiceImpl" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="286" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1616.9" y="1644.02" width="330" height="243" />
+        </mxCell>
+        <mxCell id="StatementFileService_title" value="StatementFileService" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="330" height="33" />
+        </mxCell>
+        <mxCell id="StatementFileService_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="330" height="1" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line0" value="+ exportWalletStatement(user: User," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line1" value="    wallet: Wallet," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line2" value="    transactions: List&lt;Transaction&gt;," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line3" value="    targetFile: Path): Path" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line4" value="+ importWalletStatement(sourceFile: Path):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line5" value="    LoadedStatement" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="149" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line6" value="+ exportReceipt(transaction: Transaction," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="171" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line7" value="    targetFile: Path): Path" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="193" width="315" height="22" />
+        </mxCell>
+        <mxCell id="StatementFileService_section0_line8" value="+ importReceipt(sourceFile: Path): String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="StatementFileService" vertex="1">
+          <mxGeometry as="geometry" x="10" y="215" width="315" height="22" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2037.56" y="1553.3" width="321" height="155" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_title" value="WalletStatementDocument" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="321" height="33" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="321" height="1" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_section0_line0" value="+ exportTo(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="306" height="22" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_section0_line1" value="    data: DocumentFormat.StatementData," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="306" height="22" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_section0_line2" value="    targetFile: Path): Path" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="306" height="22" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_section0_line3" value="+ importFrom(sourceFile: Path):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="306" height="22" />
+        </mxCell>
+        <mxCell id="WalletStatementDocument_section0_line4" value="    StatementFileService.LoadedStatement" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="WalletStatementDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="127" width="306" height="22" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2037.56" y="1825.46" width="321" height="133" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_title" value="TransactionReceiptDocument" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="321" height="33" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="321" height="1" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_section0_line0" value="+ exportTo(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="306" height="22" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_section0_line1" value="    data: DocumentFormat.ReceiptData," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="306" height="22" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_section0_line2" value="    targetFile: Path): Path" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="83" width="306" height="22" />
+        </mxCell>
+        <mxCell id="TransactionReceiptDocument_section0_line3" value="+ importFrom(sourceFile: Path): String" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="TransactionReceiptDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="105" width="306" height="22" />
+        </mxCell>
+        <mxCell id="ExportableDocument" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2422.55" y="1644.02" width="273" height="67" />
+        </mxCell>
+        <mxCell id="ExportableDocument_title" value="ExportableDocument" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=3;fontSize=16;" parent="ExportableDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="273" height="33" />
+        </mxCell>
+        <mxCell id="ExportableDocument_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="ExportableDocument" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="273" height="1" />
+        </mxCell>
+        <mxCell id="ExportableDocument_section0_line0" value="# format: DocumentFormat" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="ExportableDocument" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="258" height="22" />
+        </mxCell>
+        <mxCell id="DocumentFormat" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2778.02" y="1644.02" width="266" height="172" />
+        </mxCell>
+        <mxCell id="DocumentFormat_stereotype" value="«interface»" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="0" y="1" width="266" height="19" />
+        </mxCell>
+        <mxCell id="DocumentFormat_title" value="DocumentFormat" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="0" y="16" width="266" height="34" />
+        </mxCell>
+        <mxCell id="DocumentFormat_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="0" y="50" width="266" height="1" />
+        </mxCell>
+        <mxCell id="DocumentFormat_section0_line0" value="+ writeStatement(" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="10" y="56" width="251" height="22" />
+        </mxCell>
+        <mxCell id="DocumentFormat_section0_line1" value="    data: StatementData," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="10" y="78" width="251" height="22" />
+        </mxCell>
+        <mxCell id="DocumentFormat_section0_line2" value="    writer: BufferedWriter): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="10" y="100" width="251" height="22" />
+        </mxCell>
+        <mxCell id="DocumentFormat_section0_line3" value="+ writeReceipt(data: ReceiptData," style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="10" y="122" width="251" height="22" />
+        </mxCell>
+        <mxCell id="DocumentFormat_section0_line4" value="    writer: BufferedWriter): void" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="DocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="10" y="144" width="251" height="22" />
+        </mxCell>
+        <mxCell id="PipeTextDocumentFormat" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2472.98" y="2027.96" width="266" height="33" />
+        </mxCell>
+        <mxCell id="PipeTextDocumentFormat_title" value="PipeTextDocumentFormat" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="PipeTextDocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="CsvDocumentFormat" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="2778.02" y="2027.96" width="266" height="33" />
+        </mxCell>
+        <mxCell id="CsvDocumentFormat_title" value="CsvDocumentFormat" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="CsvDocumentFormat" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="266" height="33" />
+        </mxCell>
+        <mxCell id="OverviewPanel" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1630" y="1510" width="323" height="67" />
+        </mxCell>
+        <mxCell id="OverviewPanel_title" value="OverviewPanel" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="OverviewPanel" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="323" height="33" />
+        </mxCell>
+        <mxCell id="OverviewPanel_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="OverviewPanel" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="323" height="1" />
+        </mxCell>
+        <mxCell id="OverviewPanel_section0_line0" value="- statementFileService: StatementFileService" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="OverviewPanel" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="308" height="22" />
+        </mxCell>
+        <mxCell id="CredentialRepository" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.4;fillColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="58" y="1400" width="305" height="89" />
+        </mxCell>
+        <mxCell id="CredentialRepository_title" value="CredentialRepository" style="text;strokeColor=none;fillColor=none;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=16;" parent="CredentialRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="305" height="33" />
+        </mxCell>
+        <mxCell id="CredentialRepository_rule0" value="" style="shape=line;strokeWidth=1;strokeColor=#222222;html=1;" parent="CredentialRepository" vertex="1">
+          <mxGeometry as="geometry" x="0" y="33" width="305" height="1" />
+        </mxCell>
+        <mxCell id="CredentialRepository_section0_line0" value="+ findByUserId(userId: String):" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="CredentialRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="39" width="290" height="22" />
+        </mxCell>
+        <mxCell id="CredentialRepository_section0_line1" value="    Optional&lt;Credential&gt;" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;whiteSpace=nowrap;" parent="CredentialRepository" vertex="1">
+          <mxGeometry as="geometry" x="10" y="61" width="290" height="22" />
+        </mxCell>
+        <mxCell id="label0" value="OTOG E-Wallet UML class diagram" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=36;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="37" y="24" width="1100" height="42" />
+        </mxCell>
+        <mxCell id="label1" value="Application and persistence" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=25;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="37" y="124" width="600" height="31" />
+        </mxCell>
+        <mxCell id="label2" value="Wallet domain" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=25;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="37" y="1535" width="360" height="31" />
+        </mxCell>
+        <mxCell id="label3" value="Bank integration" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=25;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1617" y="198" width="360" height="31" />
+        </mxCell>
+        <mxCell id="label4" value="Administration and notifications" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=25;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1623" y="774" width="600" height="31" />
+        </mxCell>
+        <mxCell id="label5" value="Statement and receipt files" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=25;fontStyle=1;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1617" y="1454" width="600" height="31" />
+        </mxCell>
+        <mxCell id="label6" value="0..1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="337.02" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label7" value="1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="394.83" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label8" value="1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="698.64" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label9" value="0..1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="738.0" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label10" value="1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1083.63" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label11" value="0..*" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1124.22" y="1651.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label12" value="1" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="927.42" y="1930.36" width="31" height="20" />
+        </mxCell>
+        <mxCell id="label13" value="0..*" style="text;html=0;align=left;verticalAlign=top;fontFamily=Arial;fontSize=14;fontStyle=0;spacing=0;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1323.48" y="1774.12" width="31" height="20" />
+        </mxCell>
+        <mxCell id="edge0" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=1.00000;exitY=0.65284;exitPerimeter=0;entryX=0.00000;entryY=0.32887;entryPerimeter=0;" edge="1" source="UserLogin" target="Main" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.50007;exitY=1.00000;exitPerimeter=0;entryX=0.50007;entryY=0.00000;entryPerimeter=0;" edge="1" source="UserLogin" target="AuthService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.49948;exitY=1.00000;exitPerimeter=0;entryX=0.49532;entryY=0.00000;entryPerimeter=0;" edge="1" source="Main" target="WalletOperations" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.50007;exitY=0.00000;exitPerimeter=0;entryX=0.50007;entryY=1.00000;entryPerimeter=0;" edge="1" source="AuthServiceImpl" target="AuthService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.50007;exitY=1.00000;exitPerimeter=0;entryX=0.50007;entryY=0.00000;entryPerimeter=0;" edge="1" source="AuthServiceImpl" target="OtpService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.00000;exitY=0.81000;exitPerimeter=0;entryX=0.00000;entryY=0.68710;entryPerimeter=0;" edge="1" source="AuthServiceImpl" target="SessionManager" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="30.75" y="771.49" />
+              <mxPoint x="30.75" y="1293.13" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.00000;exitY=0.56030;exitPerimeter=0;entryX=1.00000;entryY=0.18371;entryPerimeter=0;" edge="1" source="SendMoneyService" target="WalletOperations" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.00000;exitY=0.35027;exitPerimeter=0;entryX=1.00000;entryY=0.59289;entryPerimeter=0;" edge="1" source="MerchantQrService" target="WalletOperations" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1097.16" y="649.18" />
+              <mxPoint x="1097.16" y="590.86" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.50020;exitY=1.00000;exitPerimeter=0;entryX=0.21066;entryY=0.00000;entryPerimeter=0;" edge="1" source="WalletRepository" target="DatabaseManager" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="564.57" y="1234.0" />
+              <mxPoint x="805.65" y="1234.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.50034;exitY=1.00000;exitPerimeter=0;entryX=0.49948;entryY=0.00000;entryPerimeter=0;" edge="1" source="TransactionRepository" target="DatabaseManager" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge10" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.50016;exitY=1.00000;exitPerimeter=0;entryX=0.78829;entryY=0.00000;entryPerimeter=0;" edge="1" source="LedgerRepository" target="DatabaseManager" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1276.12" y="1234.0" />
+              <mxPoint x="1014.75" y="1234.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.44136;exitPerimeter=0;entryX=0.00000;entryY=0.50400;entryPerimeter=0;" edge="1" source="Credential" target="User" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge12" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.50400;exitPerimeter=0;entryX=0.00000;entryY=0.37024;entryPerimeter=0;" edge="1" source="User" target="Wallet" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge13" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.37024;exitPerimeter=0;entryX=0.00000;entryY=0.50400;entryPerimeter=0;" edge="1" source="Wallet" target="LedgerEntry" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge14" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.38051;exitPerimeter=0;entryX=0.49980;entryY=1.00000;entryPerimeter=0;" edge="1" source="Transaction" target="LedgerEntry" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1314.25" y="1960.12" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.00000;exitY=0.32231;exitPerimeter=0;entryX=1.00000;entryY=0.36264;entryPerimeter=0;" edge="1" source="Transaction" target="TransactionPrototype" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge16" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.62687;exitPerimeter=0;entryX=0.00000;entryY=0.21649;entryPerimeter=0;" edge="1" source="BankApiClient" target="BankAdapter" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge17" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.50296;exitY=0.00000;exitPerimeter=0;entryX=0.53549;entryY=1.00000;entryPerimeter=0;" edge="1" source="MockBankAdapter" target="BankAdapter" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge18" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.49959;exitY=0.00000;exitPerimeter=0;entryX=0.49970;entryY=1.00000;entryPerimeter=0;" edge="1" source="ValidatingBankAdapterDecorator" target="BankAdapterDecorator" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1787.26" y="620.8" />
+              <mxPoint x="1799.56" y="620.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge19" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.49956;exitY=0.00000;exitPerimeter=0;entryX=0.49970;entryY=1.00000;entryPerimeter=0;" edge="1" source="AuditingBankAdapterDecorator" target="BankAdapterDecorator" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2145.18" y="620.8" />
+              <mxPoint x="1799.56" y="620.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge20" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.00000;exitY=0.66667;exitPerimeter=0;entryX=1.00000;entryY=0.13711;entryPerimeter=0;" edge="1" source="AdminServiceImpl" target="AdminService" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1971.95" y="884.2" />
+              <mxPoint x="1971.95" y="888.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge21" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.00000;exitY=0.39701;exitPerimeter=0;entryX=1.00000;entryY=0.65670;entryPerimeter=0;" edge="1" source="ProtectedAdminServiceProxy" target="AdminService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge22" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.00000;exitY=0.51910;exitPerimeter=0;entryX=1.00000;entryY=0.43585;entryPerimeter=0;" edge="1" source="NotificationServiceImpl" target="NotificationService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge23" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=1.00000;exitY=0.20667;exitPerimeter=0;entryX=0.00000;entryY=0.36581;entryPerimeter=0;" edge="1" source="StatementFileService" target="WalletStatementDocument" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1995.74" y="1694.24" />
+              <mxPoint x="1995.74" y="1610.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge24" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=1.00000;exitY=0.60667;exitPerimeter=0;entryX=0.00000;entryY=0.42632;entryPerimeter=0;" edge="1" source="StatementFileService" target="TransactionReceiptDocument" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1995.74" y="1791.44" />
+              <mxPoint x="1995.74" y="1882.16" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge25" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=1.00000;exitY=0.38671;exitPerimeter=0;entryX=0.00000;entryY=0.50776;entryPerimeter=0;" edge="1" source="WalletStatementDocument" target="ExportableDocument" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2380.73" y="1613.24" />
+              <mxPoint x="2380.73" y="1678.04" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge26" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=1.00000;exitY=0.45068;exitPerimeter=0;entryX=0.00000;entryY=0.83582;entryPerimeter=0;" edge="1" source="TransactionReceiptDocument" target="ExportableDocument" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2380.73" y="1885.4" />
+              <mxPoint x="2380.73" y="1700.02" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge27" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.70119;exitPerimeter=0;entryX=0.00000;entryY=0.27314;entryPerimeter=0;" edge="1" source="ExportableDocument" target="DocumentFormat" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge28" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.49940;exitY=0.00000;exitPerimeter=0;entryX=0.22195;entryY=1.00000;entryPerimeter=0;" edge="1" source="PipeTextDocumentFormat" target="DocumentFormat" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="2605.82" y="1938.86" />
+              <mxPoint x="2837.06" y="1938.86" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge29" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.49940;exitY=0.00000;exitPerimeter=0;entryX=0.49940;entryY=1.00000;entryPerimeter=0;" edge="1" source="CsvDocumentFormat" target="DocumentFormat" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge30" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" source="CashInOutTransaction" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="169.9" y="2172" />
+              <mxPoint x="750.44" y="2172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge31" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" source="SendMoneyTransaction" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="460.18" y="2172" />
+              <mxPoint x="750.44" y="2172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge32" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" source="BillPaymentTransaction" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="750.46" y="2172" />
+              <mxPoint x="750.44" y="2172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge33" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" source="InvestMoneyTransaction" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1040.74" y="2172" />
+              <mxPoint x="750.44" y="2172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge34" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=block;endFill=0;endSize=11;exitX=0.50000;exitY=0.00000;exitPerimeter=0;entryX=0.50000;entryY=1.00000;entryPerimeter=0;" edge="1" source="LoanTransaction" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1331.02" y="2172" />
+              <mxPoint x="750.44" y="2172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge35" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.53189;exitY=0.00000;exitPerimeter=0;entryX=0.81446;entryY=1.00000;entryPerimeter=0;" edge="1" source="WalletService" target="WalletOperations" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="984" y="696" />
+              <mxPoint x="890.52" y="696" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge36" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.50275;exitY=0.00000;exitPerimeter=0;entryX=0.18616;entryY=1.00000;entryPerimeter=0;" edge="1" source="ProtectedWalletOperationsProxy" target="WalletOperations" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="583.02" y="696" />
+              <mxPoint x="658.05" y="696" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge37" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.20273;exitY=1.00000;exitPerimeter=0;entryX=0.50020;entryY=0.00000;entryPerimeter=0;" edge="1" source="WalletService" target="WalletRepository" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="867.15" y="1023" />
+              <mxPoint x="564.57" y="1023" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge38" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.53189;exitY=1.00000;exitPerimeter=0;entryX=0.50034;entryY=0.00000;entryPerimeter=0;" edge="1" source="WalletService" target="TransactionRepository" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="984" y="1038" />
+              <mxPoint x="910.2" y="1038" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge39" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.86797;exitY=1.00000;exitPerimeter=0;entryX=0.50016;entryY=0.00000;entryPerimeter=0;" edge="1" source="WalletService" target="LedgerRepository" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1103.31" y="1023" />
+              <mxPoint x="1276.12" y="1023" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge40" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.48687;exitY=0.00000;exitPerimeter=0;entryX=0.23367;entryY=1.00000;entryPerimeter=0;" edge="1" source="BankAdapterDecorator" target="BankAdapter" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1795.25" y="500" />
+              <mxPoint x="2033.87" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge41" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.63851;exitPerimeter=0;entryX=1.00000;entryY=0.35955;entryPerimeter=0;" edge="1" source="AuthServiceImpl" target="CredentialRepository" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="375" y="760" />
+              <mxPoint x="375" y="1432" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge42" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.65574;exitY=1.00000;exitPerimeter=0;entryX=0.75461;entryY=0.00000;entryPerimeter=0;" edge="1" source="CredentialRepository" target="Credential" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge43" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.21875;exitPerimeter=0;entryX=0.00000;entryY=0.65373;entryPerimeter=0;" edge="1" source="WalletService" target="BankApiClient" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1495" y="780" />
+              <mxPoint x="1495" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge44" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.31979;exitPerimeter=0;entryX=0.00000;entryY=0.20000;entryPerimeter=0;" edge="1" source="WalletService" target="AdminService" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1550" y="809" />
+              <mxPoint x="1550" y="901" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge45" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=1.00000;exitY=0.42780;exitPerimeter=0;entryX=0.00000;entryY=0.35283;entryPerimeter=0;" edge="1" source="WalletService" target="NotificationService" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1524" y="840" />
+              <mxPoint x="1524" y="1160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge46" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;endArrow=none;exitX=0.46440;exitY=1.00000;exitPerimeter=0;entryX=0.49424;entryY=0.00000;entryPerimeter=0;" edge="1" source="OverviewPanel" target="StatementFileService" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge47" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.10830;exitY=1.00000;exitPerimeter=0;entryX=0.50550;entryY=0.00000;entryPerimeter=0;" edge="1" source="WalletRepository" target="Wallet" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="447" y="1556" />
+              <mxPoint x="928" y="1556" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge48" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.73396;exitY=1.00000;exitPerimeter=0;entryX=0.61936;entryY=0.00000;entryPerimeter=0;" edge="1" source="LedgerRepository" target="LedgerEntry" parent="1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge49" style="noEdgeStyle=1;rounded=0;strokeWidth=1.3;strokeColor=#222222;dashed=1;endArrow=open;endSize=9;exitX=0.00000;exitY=0.51021;exitPerimeter=0;entryX=1.00000;entryY=0.64722;entryPerimeter=0;" edge="1" source="StatementFileService" target="Transaction" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1540" y="1768" />
+              <mxPoint x="1540" y="2034" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
