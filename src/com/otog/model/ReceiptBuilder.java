@@ -74,26 +74,29 @@ public class ReceiptBuilder {
         if (txn == null) {
             throw new IllegalArgumentException("Transaction cannot be null");
         }
-        ReceiptBuilder builder = new ReceiptBuilder()
-                .banner("OTOG E-WALLET RECEIPT")
-                .line("Txn ID", txn.getTransactionId())
-                .line("Reference", txn.getReferenceNumber())
-                .optionalLine("Provider Ref", txn.getProviderReference());
-        txn.appendSubtypeReceiptLines(builder);
-        String resolvedCounterparty = resolveCounterpartyDisplay(txn, viewingWalletId, counterpartyDisplay);
-        builder.line("Type", txn.getType())
-                .line("Status", txn.getStatus())
-                .optionalLine("Prov Status", txn.getProviderStatus())
-                .timestampLine("Date", txn.getCreatedAt())
-                .optionalTimestampLine("Completed", txn.getCompletedAt())
-                .counterpartyLine(resolvedCounterparty)
-                .maskedLine("Source", txn.getSourceWalletId())
-                .maskedLine("Destination", txn.getTargetWalletId())
+        boolean receivedTransfer = txn.getType() == TransactionType.SEND_MONEY
+                && viewingWalletId != null && viewingWalletId.equals(txn.getTargetWalletId());
+        ReceiptBuilder builder = receiptHeader("OTOG E-WALLET RECEIPT", txn)
+                .counterpartyLine(resolveCounterpartyDisplay(txn, viewingWalletId, counterpartyDisplay))
+                .heading("Payment breakdown")
                 .moneyLine("Amount", txn.getAmount(), txn.getCurrency())
-                .moneyLine("Fee", txn.getFee(), txn.getCurrency())
-                .divider()
-                .moneyLine("Total", txn.getTotalAmount(), txn.getCurrency())
-                .optionalLine("Note", txn.getDescription());
+                .moneyLine(receivedTransfer ? "Sender fee" : "Fee", txn.getFee(), txn.getCurrency())
+                .divider();
+        if (receivedTransfer) {
+            String label = txn.getStatus() == TransactionStatus.COMPLETED ? "Net Credited" : "Transfer amount";
+            builder.moneyLine(label, txn.getAmount(), txn.getCurrency());
+        } else {
+            builder.moneyLine("Total", txn.getTotalAmount(), txn.getCurrency());
+        }
+        builder.heading("Transaction details")
+                .line("Txn ID", txn.getTransactionId())
+                .optionalLine("Provider Ref", txn.getProviderReference())
+                .optionalLine("Prov Status", txn.getProviderStatus())
+                .optionalTimestampLine("Completed", txn.getCompletedAt())
+                .maskedLine("Source", txn.getSourceWalletId())
+                .maskedLine("Destination", txn.getTargetWalletId());
+        txn.appendSubtypeReceiptLines(builder);
+        builder.optionalLine("Note", txn.getDescription());
         return builder;
     }
 
@@ -107,26 +110,36 @@ public class ReceiptBuilder {
         if (txn == null) {
             throw new IllegalArgumentException("Transaction cannot be null");
         }
-        ReceiptBuilder builder = new ReceiptBuilder()
-                .banner(isMerchantView ? "OTOG MERCHANT PAYMENT RECEIPT" : "OTOG MERCHANT PURCHASE RECEIPT")
-                .line("Txn ID", txn.getTransactionId())
-                .line("Reference", txn.getReferenceNumber())
-                .optionalLine("QR Ref", qrReference)
-                .line("Merchant", merchantName != null && !merchantName.trim().isEmpty() ? merchantName.trim() : "OTOG Merchant")
-                .line("Type", txn.getType())
-                .line("Status", txn.getStatus())
-                .timestampLine("Date", txn.getCreatedAt())
-                .optionalTimestampLine("Completed", txn.getCompletedAt())
-                .maskedLine(isMerchantView ? "Customer" : "Source", txn.getSourceWalletId())
-                .maskedLine(isMerchantView ? "Terminal" : "Merchant Wlt", txn.getTargetWalletId())
+        String title = isMerchantView ? "OTOG MERCHANT PAYMENT RECEIPT" : "OTOG MERCHANT PURCHASE RECEIPT";
+        ReceiptBuilder builder = receiptHeader(title, txn)
+                .line("Merchant", merchantName != null && !merchantName.isBlank() ? merchantName.trim() : "OTOG Merchant")
+                .heading("Payment breakdown")
                 .moneyLine("Amount", txn.getAmount(), txn.getCurrency())
-                .moneyLine("Fee", txn.getFee(), txn.getCurrency())
+                .moneyLine(isMerchantView ? "Customer fee" : "Fee", txn.getFee(), txn.getCurrency())
                 .divider()
                 .moneyLine(isMerchantView ? "Net Credited" : "Total Paid",
                         isMerchantView ? txn.getAmount() : txn.getTotalAmount(),
                         txn.getCurrency())
+                .heading("Transaction details")
+                .line("Txn ID", txn.getTransactionId())
+                .optionalLine("QR Ref", qrReference)
+                .optionalTimestampLine("Completed", txn.getCompletedAt())
+                .maskedLine(isMerchantView ? "Customer" : "Source", txn.getSourceWalletId())
+                .maskedLine(isMerchantView ? "Terminal" : "Merchant Wlt", txn.getTargetWalletId())
                 .optionalLine("Note", txn.getDescription());
         return builder;
+    }
+
+    private static ReceiptBuilder receiptHeader(String title, Transaction txn) {
+        return new ReceiptBuilder().banner(title)
+                .line("Type", txn.getType())
+                .line("Status", txn.getStatus())
+                .line("Reference", txn.getReferenceNumber())
+                .timestampLine("Date", txn.getCreatedAt());
+    }
+
+    private ReceiptBuilder heading(String title) {
+        return line(null, "").line(null, title);
     }
 
     private static String resolveCounterpartyDisplay(Transaction txn,
