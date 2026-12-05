@@ -329,6 +329,10 @@ public class StatementFileService {
     }
 
     public Path exportReceipt(Transaction transaction, Path targetFile, DocumentFormat format) {
+        return exportReceipt(transaction, targetFile, format, transaction == null ? null : transaction.getReceipt());
+    }
+
+    public Path exportReceipt(Transaction transaction, Path targetFile, DocumentFormat format, String receiptText) {
         if (transaction == null) {
             throw new WalletException("Cannot export receipt: transaction is required.");
         }
@@ -340,7 +344,7 @@ public class StatementFileService {
                 transaction.getReferenceNumber(),
                 maskIdentifier(transaction.getSourceWalletId()),
                 maskIdentifier(transaction.getTargetWalletId()),
-                maskSensitiveText(transaction.getReceipt())
+                maskSensitiveText(receiptText)
         );
         return new TransactionReceiptDocument(effectiveFormat).exportTo(data, targetFile);
     }

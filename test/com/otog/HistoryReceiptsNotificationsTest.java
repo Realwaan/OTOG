@@ -225,6 +225,8 @@ public class HistoryReceiptsNotificationsTest {
         // Recipient perspective receipt shows sender as masked counterparty
         String bobReceipt = walletService.getTransactionReceipt(bobWallet.getWalletId(), "REQ-RCPT-SEND");
         assertTrue(bobReceipt.contains("Counterparty: Alice Reyes (" + ReceiptBuilder.maskIdentifier("09171111111") + ")"));
+        assertTrue(bobReceipt.lines().anyMatch(line -> line.startsWith("Net Credited:") && line.endsWith("PHP 200.00")));
+        assertFalse(bobReceipt.contains("PHP 210.00"), "The payer's total is not the amount received");
         assertFalse(bobReceipt.contains("09171111111"), "Raw sender mobile must be masked");
 
         // Cash-In receipt shows bank channel as counterparty & masks wallet ID

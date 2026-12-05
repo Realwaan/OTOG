@@ -811,6 +811,14 @@ public class OverviewPanel extends JPanel {
         submitStatusLookupAsync(txn.getReferenceNumber());
     }
 
+    private String receiptText(Transaction txn, String walletId) {
+        String key = txn.getReferenceNumber() != null ? txn.getReferenceNumber() : txn.getTransactionId();
+        if (walletService != null && walletId != null && key != null) {
+            return walletService.getTransactionReceipt(walletId, key);
+        }
+        return txn.getReceipt();
+    }
+
     private void showSelectedReceipt() {
         if (!ensureInteractiveSession()) {
             return;
@@ -824,15 +832,11 @@ public class OverviewPanel extends JPanel {
         }
         Wallet wallet = SessionManager.getInstance().getCurrentWallet();
         String walletId = wallet != null ? wallet.getWalletId() : null;
-        String refKey = txn.getReferenceNumber() != null ? txn.getReferenceNumber() : txn.getTransactionId();
 
         new SwingWorker<String, Void>() {
             @Override
             protected String doInBackground() {
-                if (walletService != null && walletId != null && refKey != null) {
-                    return walletService.getTransactionReceipt(walletId, refKey);
-                }
-                return txn.getReceipt();
+                return receiptText(txn, walletId);
             }
 
             @Override
@@ -1162,7 +1166,12 @@ public class OverviewPanel extends JPanel {
                 lastFileIoExecutedOffEdt = !SwingUtilities.isEventDispatchThread();
                 SessionManager.getInstance().requireAuthentication();
                 SessionManager.getInstance().touchActivity();
-                return statementFileService.exportReceipt(selected, targetFile);
+                if (selected == null) {
+                    throw new IllegalStateException("Select a transaction to export its receipt.");
+                }
+                Wallet wallet = SessionManager.getInstance().getCurrentWallet();
+                String text = receiptText(selected, wallet != null ? wallet.getWalletId() : null);
+                return statementFileService.exportReceipt(selected, targetFile, null, text);
             }
 
             @Override

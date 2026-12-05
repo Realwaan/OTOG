@@ -22,7 +22,7 @@ One Team One Goal (OTOG) is a Java Swing desktop wallet built for **CSIT227 — 
 
 On a fresh database, sign in as **Demo Sender**. Open **Send Money**, enter the recipient’s mobile number `09000000102`, enter `100.00` and the sender’s PIN, then submit. Check the recipient and total in the preview before confirming. With the default fee settings, the sender now has **PHP 4,900.00**. Sign in as **Demo Recipient** to see **PHP 1,600.00** and the incoming transfer in **Overview**.
 
-For the eight-minute presentation, start with a separate fresh database. The walkthrough follows a merchant’s QR request through payment, customer receipt and merchant sales history. [Capstone live demo](docs/CAPSTONE-LIVE-DEMO.md)
+[Merchant QR payment walkthrough](docs/CAPSTONE-LIVE-DEMO.md)
 
 ## What to explore
 
@@ -78,9 +78,9 @@ Run these shared configurations in IntelliJ from the repository root.
 | **OTOG Verify** | Check application startup and initialize the SQLite schema without opening a window. |
 | **OTOG All Tests** | Run the JUnit suite, including transaction rollback, permissions, file handling and cross-feature workflows. |
 | **OTOG Seed Demo** | Seed the configured demo records and print a summary. |
-| **OTOG Reset Demo** | **Replaces the configured database** with a fresh demo baseline. Use this on a disposable demo database. |
+| **OTOG Reset Demo** | **Replaces the configured database** with a fresh demo baseline. |
 
-To keep a rehearsal separate, add `-Dotog.db.path=data/rehearsal.db` to the **VM options** of each configuration that should use it. Demo accounts, fees, limits and timeouts are defined in [otog.properties](config/otog.properties). The [integration guide](docs/CAP-14-FEATURE-FREEZE.md) includes the feature matrix, sample biller references and verification scenarios.
+Demo accounts, fees, limits and timeouts are defined in [otog.properties](config/otog.properties). The [integration guide](docs/CAP-14-FEATURE-FREEZE.md) includes the feature matrix, sample biller references and verification scenarios.
 
 ## Team
 

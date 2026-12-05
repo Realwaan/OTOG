@@ -317,6 +317,11 @@ public class SwingFormsAndFileHandlingTest {
         Path savedReceipt = activeDashboard.exportSelectedReceiptAsync(receiptFile).get(5, TimeUnit.SECONDS);
         assertEquals(receiptFile, savedReceipt);
         assertTrue(Files.isRegularFile(receiptFile));
+        String savedText = new StatementFileService().importReceipt(receiptFile);
+        String displayedText = walletService.getTransactionReceipt(wallet.getWalletId(), "REQ-DASH-FILE-01");
+        assertEquals(StatementFileService.maskSensitiveText(displayedText).strip()
+                .replace("\r\n", "\n"), savedText);
+        assertTrue(savedText.indexOf("Payment breakdown") < savedText.indexOf("Transaction details"));
     }
 
     @Test
